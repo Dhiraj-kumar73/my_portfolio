@@ -223,17 +223,21 @@ window.addEventListener('scroll', () => {
 
     // Active link highlighting based on current section
     let currentSection = "";
-    const sections = document.querySelectorAll('section');
+    const sections = document.querySelectorAll('section[id]');
+    const scrollPos = window.pageYOffset || document.documentElement.scrollTop;
+    
     sections.forEach((section) => {
-        const sectionTop = section.offsetTop;
-        if (pageYOffset >= sectionTop - 150) {
+        const sectionTop = section.offsetTop - 150;
+        const sectionHeight = section.offsetHeight;
+        if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
             currentSection = section.getAttribute("id");
         }
     });
 
     navLinks.forEach((link) => {
         link.classList.remove("active");
-        if (link.getAttribute("href").includes(currentSection)) {
+        const href = link.getAttribute("href");
+        if (currentSection && href === `#${currentSection}`) {
             link.classList.add("active");
         }
     });
@@ -331,8 +335,33 @@ document.addEventListener('DOMContentLoaded', () => {
                 projectModal.querySelector('#modal-title').textContent = box.dataset.title;
                 projectModal.querySelector('#modal-description').textContent = box.dataset.description;
                 projectModal.querySelector('#modal-image').src = box.dataset.img;
-                projectModal.querySelector('#modal-live').href = box.dataset.live || '#';
-                projectModal.querySelector('#modal-github').href = box.dataset.github || '#';
+                
+                const liveLink = box.dataset.live;
+                const githubLink = box.dataset.github;
+                const modalLive = projectModal.querySelector('#modal-live');
+                const modalGithub = projectModal.querySelector('#modal-github');
+
+                if (liveLink && liveLink !== '#' && !liveLink.includes('example.com')) {
+                    modalLive.href = liveLink;
+                    modalLive.innerHTML = 'Live Demo <i class="fas fa-external-link-alt"></i>';
+                    modalLive.style.pointerEvents = 'auto';
+                    modalLive.style.opacity = '1';
+                } else {
+                    modalLive.href = '#';
+                    modalLive.innerHTML = 'In Progress <i class="fas fa-clock"></i>';
+                    modalLive.style.pointerEvents = 'none';
+                    modalLive.style.opacity = '0.65';
+                }
+
+                if (githubLink && !githubLink.includes('example.com')) {
+                    modalGithub.href = githubLink;
+                    modalGithub.style.pointerEvents = 'auto';
+                    modalGithub.style.opacity = '1';
+                } else {
+                    modalGithub.href = 'https://github.com/Dhiraj-kumar73';
+                    modalGithub.style.pointerEvents = 'auto';
+                    modalGithub.style.opacity = '1';
+                }
 
                 const tags = projectModal.querySelector('#modal-tags');
                 tags.innerHTML = '';
@@ -425,7 +454,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Memories Modal (Direct Recruiter Access - Zero Friction)
     const memoriesModal = document.querySelector('#memories-modal');
-    const memoriesBtns = document.querySelectorAll('a[href="#memories"]');
+    const memoriesBtns = document.querySelectorAll('a[href="#memories"], a[href="#memories-modal"]');
     
     if (memoriesModal) {
         memoriesBtns.forEach(btn => {
@@ -754,17 +783,6 @@ function initStatsCounters() {
 
 document.addEventListener('DOMContentLoaded', () => {
     initStatsCounters();
-
-    // Service Card Flip
-    document.querySelectorAll('.service-flip-card').forEach(card => {
-        card.addEventListener('click', (e) => {
-            if (e.target.classList.contains('btn') || e.target.closest('.btn')) return;
-            const inner = card.querySelector('.service-card-inner');
-            if (inner) {
-                inner.classList.toggle('flipped');
-            }
-        });
-    });
 });
 
 
