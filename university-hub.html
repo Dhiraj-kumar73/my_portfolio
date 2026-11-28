@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>University-Hub Project | In Development • Dhiraj Kumar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="description" content="University-Hub Project status and roadmap by Dhiraj Kumar. Currently under active development.">
+    <link rel="icon" type="image/png" href="assets/images/profile/about.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="assets/css/style.css?v=10.6">
+
+    <style>
+        .wip-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Outfit', sans-serif;
+            position: relative;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .wip-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .wip-header .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: var(--text-color);
+        }
+
+        .wip-header .logo span {
+            color: var(--main-color);
+        }
+
+        .wip-main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+            padding: 40px 0;
+        }
+
+        .wip-card {
+            max-width: 760px;
+            width: 100%;
+            padding: 45px 40px;
+            text-align: center;
+            border-radius: 28px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .wip-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            background: rgba(251, 191, 36, 0.12);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        .wip-badge i {
+            animation: spinGear 4s linear infinite;
+        }
+
+        @keyframes spinGear {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .wip-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .wip-title span {
+            color: var(--main-color);
+        }
+
+        .wip-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            max-width: 620px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .wip-tech-chips {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 35px;
+        }
+
+        .wip-chip {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--glass-border);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .wip-chip i {
+            color: var(--main-color);
+        }
+
+        .wip-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 35px;
+            text-align: left;
+        }
+
+        .wip-feature-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 18px 20px;
+        }
+
+        .wip-feature-item i {
+            font-size: 1.3rem;
+            color: var(--main-color);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .wip-feature-item h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .wip-feature-item p {
+            font-size: 0.82rem;
+            opacity: 0.7;
+            line-height: 1.5;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .wip-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .wip-footer {
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 600px) {
+            .wip-card {
+                padding: 30px 20px;
+            }
+            .wip-title {
+                font-size: 2.1rem;
+            }
+            .wip-features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="wip-page">
+    <header class="wip-header">
+        <a href="index.html" class="logo">Port<span>folio.</span></a>
+        <a href="index.html#projects" class="btn btn-outline" style="padding: 10px 20px; font-size: 0.85rem;">
+            <i class="fas fa-arrow-left"></i> Back to Portfolio
+        </a>
+    </header>
+
+    <main class="wip-main">
+        <div class="wip-card glass-card">
+            <div class="wip-badge">
+                <i class="fas fa-gear"></i>
+                <span>PROJECT IN PROGRESS • ACTIVE DEVELOPMENT</span>
+            </div>
+
+            <h1 class="wip-title">University-Hub <span>Portal</span></h1>
+            <p class="wip-subtitle">
+                This project is currently being developed and engineered by <strong>Dhiraj Kumar</strong>. The system architecture, student resource modules, and university syllabus data are actively in progress. The live public version will be deployed soon!
+            </p>
+
+            <div class="wip-tech-chips">
+                <span class="wip-chip"><i class="fab fa-react"></i> React.js</span>
+                <span class="wip-chip"><i class="fab fa-js"></i> Modern JavaScript</span>
+                <span class="wip-chip"><i class="fas fa-paint-brush"></i> Tailwind CSS</span>
+                <span class="wip-chip"><i class="fas fa-database"></i> Resource Database</span>
+            </div>
+
+            <div class="wip-features">
+                <div class="wip-feature-item">
+                    <i class="fas fa-book-open"></i>
+                    <h4>Syllabus & Modules</h4>
+                    <p>Curriculum repository categorized by semester and department.</p>
+                </div>
+                <div class="wip-feature-item">
+                    <i class="fas fa-file-invoice"></i>
+                    <h4>Past Exam Questions</h4>
+                    <p>Archive of previous year questions (PYQs) for easy exam prep.</p>
+                </div>
+                <div class="wip-feature-item">
+                    <i class="fas fa-bell"></i>
+                    <h4>Notices & Schedules</h4>
+                    <p>Real-time updates on examinations, results, and university alerts.</p>
+                </div>
+            </div>
+
+            <div class="wip-actions">
+                <a href="https://github.com/Dhiraj-kumar73/bihar-university-hub" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    <i class="fab fa-github"></i> View GitHub Repository
+                </a>
+                <a href="index.html#projects" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i> Return to Projects
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="wip-footer">
+        <p>© 2026 Dhiraj Kumar | Built with precision & passion</p>
+    </footer>
+</body>
+
+</html>

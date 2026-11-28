@@ -32,7 +32,7 @@
         content="https://dhiraj-kumar73.github.io/MyPortfolio/assets/images/profile/dhiraj.jpg">
 
     <!-- CSS File -->
-    <link rel="stylesheet" href="assets/css/style.css?v=10.2">
+    <link rel="stylesheet" href="assets/css/style.css?v=10.8">
 
     <!-- Google Fonts: Outfit & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,7 +85,7 @@
             </p>
             <div class="btn-group">
                 <a href="#contact" class="btn btn-primary">Hire Me <i class="fas fa-arrow-right"></i></a>
-                <a href="#resume-modal" class="btn btn-outline" id="resume-btn"><i class="fas fa-file-alt"></i> Get
+                <a href="#resume-options-modal" class="btn btn-outline" id="resume-btn"><i class="fas fa-file-alt"></i> Get
                     Resume</a>
                 <a href="https://wa.me/917367807523?text=Hi%20Dhiraj,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect!"
                     target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i>
@@ -93,16 +93,7 @@
             </div>
         </div>
         <div class="home-img" data-reveal="right">
-            <div class="hero-img-wrapper">
-                <img src="assets/images/profile/dhiraj.jpg" alt="Dhiraj Kumar" loading="lazy">
-                <div class="hero-academic-badge">
-                    <i class="fas fa-award"></i>
-                    <div>
-                        <span class="badge-title">9.0+ SGPA</span>
-                        <span class="badge-subtitle">Aryabhatta Univ</span>
-                    </div>
-                </div>
-            </div>
+            <img src="assets/images/profile/dhiraj.jpg" alt="Dhiraj Kumar" loading="lazy">
         </div>
     </section>
     <!-- Quick Stats & Academic Highlights -->
@@ -165,7 +156,7 @@
             </div>
 
             <div class="about-content" data-reveal="right">
-                <h2 class="section-title text-left mb-20">About <span>Me</span></h2>
+                <h2 class="section-title">About <span>Me</span></h2>
                 <h3>Frontend Developer & BCA Student</h3>
                 <p>
                     I am a Frontend Developer and BCA student at Aryabhatta Knowledge University with a consistent
@@ -183,7 +174,7 @@
                     symposiums. Currently, I am seeking a <strong>Frontend Developer Internship or Junior Role</strong>
                     to build impactful digital solutions alongside experienced engineering teams.
                 </p>
-                <div class="about-btns flex gap-20 mt-30">
+                <div class="about-btns">
                     <a href="#contact" class="btn btn-primary">Let's Talk <i class="fas fa-paper-plane"></i></a>
                     <a href="#projects" class="btn btn-outline">View Work <i class="fas fa-arrow-right"></i></a>
                 </div>
@@ -298,10 +289,10 @@
 
             <!-- Project 1 -->
             <div class="project-box glass-card" data-reveal="bottom" data-title="University-Hub Project"
-                data-description="A comprehensive academic portal for Bihar universities providing real-time access to academic resources, syllabus, notes, and announcements."
+                data-description="A comprehensive academic portal for Bihar universities providing real-time access to academic resources, syllabus, notes, and announcements. Currently under active development."
                 data-tech="React, Tailwind CSS"
                 data-img="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop"
-                data-live="https://bihar-university-hub.vercel.app"
+                data-live="university-hub.html"
                 data-github="https://github.com/Dhiraj-kumar73/bihar-university-hub">
                 <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop"
                     alt="University-Hub Project">
@@ -314,8 +305,8 @@
                     <p>A comprehensive portal for Bihar universities with real-time access to academic resources.</p>
                     <div class="project-btns">
                         <button class="btn view-details">View Details</button>
-                        <a href="https://bihar-university-hub.vercel.app" target="_blank" rel="noopener noreferrer"
-                            class="project-icon-btn" title="Live Preview"><i class="fas fa-external-link-alt"></i></a>
+                        <a href="university-hub.html" target="_blank" rel="noopener noreferrer"
+                            class="project-icon-btn" title="Live Preview (In Progress)"><i class="fas fa-external-link-alt"></i></a>
                         <a href="https://github.com/Dhiraj-kumar73/bihar-university-hub" target="_blank"
                             rel="noopener noreferrer" class="project-icon-btn" title="GitHub Code"><i
                                 class="fab fa-github"></i></a>
@@ -328,9 +319,9 @@
                 data-title="Interactive Developer Portfolio"
                 data-description="A high-performance modern developer portfolio engineered with dynamic canvas particles, glassmorphism design system, dark/light theme switching, and interactive modal archives."
                 data-tech="HTML5, CSS3, JavaScript, Canvas API" data-img="assets/images/profile/about.png"
-                data-live="https://dhiraj-portfolio-silk.vercel.app"
+                data-live="#home"
                 data-github="https://github.com/Dhiraj-kumar73/My_Portfolio">
-                <img src="assets/images/profile/about.png" alt="Interactive Developer Portfolio">
+                <img src="assets/images/profile/about.png" alt="Interactive Developer Portfolio" class="portfolio-card-img">
                 <div class="project-info">
                     <div class="tech-tags">
                         <span>JavaScript</span>
@@ -340,8 +331,7 @@
                     <p>Modern glassmorphism portfolio with dynamic ambient particles and theme engine.</p>
                     <div class="project-btns">
                         <button class="btn view-details">View Details</button>
-                        <a href="https://dhiraj-portfolio-silk.vercel.app" target="_blank" rel="noopener noreferrer"
-                            class="project-icon-btn" title="Live Preview"><i class="fas fa-external-link-alt"></i></a>
+                        <a href="#home" class="project-icon-btn" title="Live Preview"><i class="fas fa-external-link-alt"></i></a>
                         <a href="https://github.com/Dhiraj-kumar73/My_Portfolio" target="_blank"
                             rel="noopener noreferrer" class="project-icon-btn" title="GitHub Code"><i
                                 class="fab fa-github"></i></a>
@@ -349,13 +339,6 @@
                 </div>
             </div>
 
-        </div>
-
-        <div class="view-all-container" data-reveal="bottom">
-            <button id="view-all-projects-btn" class="btn btn-outline">
-                <span>View All Projects</span>
-                <i class="fas fa-arrow-right"></i>
-            </button>
         </div>
     </section>
 
@@ -392,20 +375,20 @@
                 <h3>Tools & Frameworks</h3>
                 <div class="skills-grid">
                     <div class="skill-item">
+                        <i class="fas fa-terminal"></i>
+                        <span>VS Code</span>
+                    </div>
+                    <div class="skill-item">
                         <i class="fab fa-git-alt"></i>
                         <span>Git</span>
                     </div>
                     <div class="skill-item">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
+                    </div>
+                    <div class="skill-item">
                         <i class="fab fa-figma"></i>
                         <span>Figma</span>
-                    </div>
-                    <div class="skill-item">
-                        <i class="fab fa-npm"></i>
-                        <span>NPM</span>
-                    </div>
-                    <div class="skill-item">
-                        <i class="fab fa-bootstrap"></i>
-                        <span>Bootstrap</span>
                     </div>
                 </div>
             </div>
@@ -415,20 +398,12 @@
                 <h3>Backend & Core</h3>
                 <div class="skills-grid">
                     <div class="skill-item">
+                        <i class="fas fa-code"></i>
+                        <span>C</span>
+                    </div>
+                    <div class="skill-item">
                         <i class="fab fa-python"></i>
                         <span>Python</span>
-                    </div>
-                    <div class="skill-item">
-                        <i class="fab fa-node-js"></i>
-                        <span>Node.js</span>
-                    </div>
-                    <div class="skill-item">
-                        <i class="fas fa-database"></i>
-                        <span>SQL</span>
-                    </div>
-                    <div class="skill-item">
-                        <i class="fas fa-code-branch"></i>
-                        <span>C++</span>
                     </div>
                     <div class="skill-item">
                         <i class="fab fa-java"></i>
@@ -437,14 +412,6 @@
                     <div class="skill-item">
                         <i class="fas fa-database"></i>
                         <span>MySQL</span>
-                    </div>
-                    <div class="skill-item">
-                        <i class="fas fa-fire"></i>
-                        <span>Firebase</span>
-                    </div>
-                    <div class="skill-item">
-                        <i class="fab fa-js-square"></i>
-                        <span>Express.js</span>
                     </div>
                 </div>
             </div>
@@ -455,22 +422,22 @@
             <div class="marquee">
                 <div class="marquee-content">
                     <div class="tech-item"><i class="fab fa-react"></i> React</div>
-                    <div class="tech-item"><i class="fab fa-node-js"></i> Node.js</div>
+                    <div class="tech-item"><i class="fab fa-js"></i> JavaScript</div>
+                    <div class="tech-item"><i class="fab fa-python"></i> Python</div>
                     <div class="tech-item"><i class="fab fa-java"></i> Java</div>
                     <div class="tech-item"><i class="fas fa-database"></i> MySQL</div>
                     <div class="tech-item"><i class="fab fa-git-alt"></i> Git</div>
-                    <div class="tech-item"><i class="fas fa-database"></i> SQL</div>
+                    <div class="tech-item"><i class="fab fa-github"></i> GitHub</div>
                     <div class="tech-item"><i class="fab fa-figma"></i> Figma</div>
-                    <div class="tech-item"><i class="fab fa-sass"></i> Sass</div>
                     <!-- Duplicate for infinite effect -->
                     <div class="tech-item"><i class="fab fa-react"></i> React</div>
-                    <div class="tech-item"><i class="fab fa-node-js"></i> Node.js</div>
+                    <div class="tech-item"><i class="fab fa-js"></i> JavaScript</div>
+                    <div class="tech-item"><i class="fab fa-python"></i> Python</div>
                     <div class="tech-item"><i class="fab fa-java"></i> Java</div>
                     <div class="tech-item"><i class="fas fa-database"></i> MySQL</div>
                     <div class="tech-item"><i class="fab fa-git-alt"></i> Git</div>
-                    <div class="tech-item"><i class="fas fa-database"></i> SQL</div>
+                    <div class="tech-item"><i class="fab fa-github"></i> GitHub</div>
                     <div class="tech-item"><i class="fab fa-figma"></i> Figma</div>
-                    <div class="tech-item"><i class="fab fa-sass"></i> Sass</div>
                 </div>
             </div>
         </div>
@@ -541,7 +508,7 @@
                 </div>
 
                 <div class="info-item">
-                    <i class="fab fa-whatsapp" style="color: #25D366;"></i>
+                    <i class="fab fa-whatsapp"></i>
                     <div>
                         <h4>WhatsApp Direct</h4>
                         <p><a href="https://wa.me/917367807523?text=Hi%20Dhiraj,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect!"
@@ -568,11 +535,11 @@
                 <div class="social">
                     <a href="https://github.com/Dhiraj-kumar73" target="_blank" rel="noopener noreferrer"
                         title="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/dhiraj-kumar-yadav-073075387?utm_source=share_via&utm_content=profile&utm_medium=member_android"
-                        target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://x.com/DhirajKumay75" target="_blank" rel="noopener noreferrer" title="Twitter"><i
-                            class="fab fa-twitter"></i></a>
-                    <a href="https://www.instagram.com/dhirajkumaryadav554?igsh=NThkaWFwc2xvOGR0" target="_blank"
+                    <a href="https://www.linkedin.com/in/dhiraj-kumar-073075387" target="_blank"
+                        rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://x.com/Dhiraj_Kumar73" target="_blank" rel="noopener noreferrer"
+                        title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/dhirajkumaryadav554" target="_blank"
                         rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
@@ -661,58 +628,131 @@
         </div>
     </div>
 
-    <!-- Resume Modal -->
-    <div id="resume-modal" class="modal resume-modal">
-        <div class="modal-content resume-modal-content glass-card">
+    <!-- Resume Quick Options Modal -->
+    <div id="resume-options-modal" class="modal resume-options-modal">
+        <div class="modal-content resume-options-content glass-card">
             <div class="modal-top-bar">
                 <span class="modal-top-badge"><i class="fas fa-file-invoice"></i> Dhiraj Kumar — Resume / CV</span>
                 <span class="close-modal" title="Close Modal">&times;</span>
             </div>
-            <div class="modal-body resume-modal-body">
-                <div class="resume-dashboard">
+            <div class="resume-options-body">
+                <div class="options-header">
+                    <div class="resume-avatar-mini">
+                        <img src="assets/images/profile/dhiraj.jpg" alt="Dhiraj Kumar">
+                        <span class="online-dot-mini"></span>
+                    </div>
+                    <h3>Resume Options</h3>
+                    <p>Choose how you would like to view or access my resume</p>
+                </div>
+
+                <div class="resume-options-list">
+                    <!-- Option 1: View PDF in New Tab -->
+                    <a href="assets/docs/Dhiraj-Resume.pdf" target="_blank" rel="noopener noreferrer" class="resume-option-item opt-view-pdf">
+                        <div class="option-icon icon-pdf">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="option-text">
+                            <div class="option-title-row">
+                                <h4>View Resume PDF</h4>
+                                <span class="option-badge">Instant</span>
+                            </div>
+                            <p>Open official resume PDF in a new browser tab</p>
+                        </div>
+                        <div class="option-arrow">
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        </div>
+                    </a>
+
+                    <!-- Option 2: Download PDF File -->
+                    <a href="assets/docs/Dhiraj-Resume.pdf" download="Dhiraj_Kumar_Resume.pdf" class="resume-option-item opt-download-pdf">
+                        <div class="option-icon icon-download">
+                            <i class="fas fa-file-arrow-down"></i>
+                        </div>
+                        <div class="option-text">
+                            <div class="option-title-row">
+                                <h4>Download CV</h4>
+                                <span class="option-badge badge-green">Direct PDF</span>
+                            </div>
+                            <p>Save clean PDF copy directly to your device</p>
+                        </div>
+                        <div class="option-arrow">
+                            <i class="fas fa-download"></i>
+                        </div>
+                    </a>
+
+                    <!-- Option 3: Interactive Web Dashboard -->
+                    <button type="button" id="open-interactive-resume-btn" class="resume-option-item opt-web-resume">
+                        <div class="option-icon icon-web">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <div class="option-text">
+                            <div class="option-title-row">
+                                <h4>Interactive Web CV</h4>
+                                <span class="option-badge badge-purple">Digital</span>
+                            </div>
+                            <p>Browse full in-depth skills, semester marks & timeline</p>
+                        </div>
+                        <div class="option-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resume Modal -->
+    <div id="resume-modal" class="modal resume-modal">
+        <div class="modal-content resume-content glass-card">
+            <div class="modal-top-bar">
+                <span class="modal-top-badge"><i class="fas fa-file-invoice"></i> Dhiraj Kumar — Resume / CV</span>
+                <span class="close-modal" title="Close Modal">&times;</span>
+            </div>
+            <div class="modal-body resume-body">
+                <div class="resume-box">
                     <!-- Left Sidebar -->
-                    <div class="resume-sidebar">
-                        <div class="sidebar-profile">
-                            <div class="profile-avatar">
+                    <div class="resume-left">
+                        <div class="profile-box">
+                            <div class="profile-img">
                                 <img src="assets/images/profile/dhiraj.jpg" alt="Dhiraj Kumar">
-                                <div class="pulse-indicator-badge">
-                                    <span class="status-dot"></span>
+                                <div class="online-badge">
+                                    <span class="online-dot"></span>
                                 </div>
                             </div>
                             <h2>Dhiraj <span class="text-gradient">Kumar</span></h2>
                             <p class="role-text">Front-end Developer & UI/UX Designer</p>
 
-                            <div class="resume-status-badge">
+                            <div class="hire-badge">
                                 <i class="fas fa-briefcase"></i>
                                 <span>Available for Hire</span>
                             </div>
                         </div>
 
-                        <div class="sidebar-contact-info">
-                            <div class="contact-card">
-                                <div class="icon-box"><i class="fas fa-phone"></i></div>
-                                <div class="contact-details">
+                        <div class="contact-box">
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                                <div class="contact-info">
                                     <span class="label">PHONE</span>
                                     <span class="val">+91-7367807523</span>
                                 </div>
                             </div>
-                            <div class="contact-card">
-                                <div class="icon-box"><i class="fas fa-envelope"></i></div>
-                                <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                                <div class="contact-info">
                                     <span class="label">EMAIL</span>
                                     <span class="val">yadavdhirajkumar944@gmail.com</span>
                                 </div>
                             </div>
-                            <div class="contact-card">
-                                <div class="icon-box"><i class="fas fa-location-dot"></i></div>
-                                <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+                                <div class="contact-info">
                                     <span class="label">LOCATION</span>
                                     <span class="val" title="Mashrakh, Saran, Bihar">Mashrakh, Saran, Bihar</span>
                                 </div>
                             </div>
-                            <div class="contact-card">
-                                <div class="icon-box"><i class="fas fa-calendar-day"></i></div>
-                                <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fas fa-calendar-day"></i></div>
+                                <div class="contact-info">
                                     <span class="label">D.O.B & GENDER</span>
                                     <span class="val">02/02/2006 | Male</span>
                                 </div>
@@ -720,38 +760,38 @@
                         </div>
 
                         <!-- Quick Profile Links from Resume -->
-                        <div class="sidebar-contact-info" style="gap: 10px;">
-                            <span class="category-label" style="margin-bottom: 2px;">ONLINE PROFILES</span>
-                            <a href="#home" class="contact-card" style="text-decoration: none; color: inherit;">
-                                <div class="icon-box"><i class="fas fa-globe"></i></div>
-                                <div class="contact-details">
+                        <div class="contact-box profile-links">
+                            <span class="group-title">ONLINE PROFILES</span>
+                            <a href="#home" class="contact-item">
+                                <div class="contact-icon"><i class="fas fa-globe"></i></div>
+                                <div class="contact-info">
                                     <span class="label">PORTFOLIO</span>
-                                    <span class="val" style="color: var(--main-color);">View My Portfolio <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.7rem; margin-left: 4px;"></i></span>
+                                    <span class="val">View My Portfolio <i class="fas fa-arrow-up-right-from-square"></i></span>
                                 </div>
                             </a>
-                            <a href="https://github.com/Dhiraj-kumar73" target="_blank" rel="noopener noreferrer" class="contact-card" style="text-decoration: none; color: inherit;">
-                                <div class="icon-box"><i class="fab fa-github"></i></div>
-                                <div class="contact-details">
+                            <a href="https://github.com/Dhiraj-kumar73" target="_blank" rel="noopener noreferrer" class="contact-item">
+                                <div class="contact-icon"><i class="fab fa-github"></i></div>
+                                <div class="contact-info">
                                     <span class="label">GITHUB</span>
-                                    <span class="val" style="color: var(--main-color);">GitHub Profile <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.7rem; margin-left: 4px;"></i></span>
+                                    <span class="val">GitHub Profile <i class="fas fa-arrow-up-right-from-square"></i></span>
                                 </div>
                             </a>
-                            <a href="https://www.linkedin.com/in/dhiraj-kumar-073075387" target="_blank" rel="noopener noreferrer" class="contact-card" style="text-decoration: none; color: inherit;">
-                                <div class="icon-box"><i class="fab fa-linkedin"></i></div>
-                                <div class="contact-details">
+                            <a href="https://www.linkedin.com/in/dhiraj-kumar-073075387" target="_blank" rel="noopener noreferrer" class="contact-item">
+                                <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
+                                <div class="contact-info">
                                     <span class="label">LINKEDIN</span>
-                                    <span class="val" style="color: var(--main-color);">LinkedIn Profile <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.7rem; margin-left: 4px;"></i></span>
+                                    <span class="val">LinkedIn Profile <i class="fas fa-arrow-up-right-from-square"></i></span>
                                 </div>
                             </a>
                         </div>
 
-                        <div class="sidebar-action">
-                            <a href="assets/docs/Dhiraj-Resume.pdf" target="_blank" class="resume-action-btn btn-view">
+                        <div class="resume-btns">
+                            <a href="assets/docs/Dhiraj-Resume.pdf" target="_blank" class="resume-btn btn-view">
                                 <i class="fas fa-eye"></i>
                                 <span>View Resume PDF</span>
                             </a>
                             <a href="assets/docs/Dhiraj-Resume.pdf" download="Dhiraj_Kumar_Resume.pdf"
-                                class="resume-action-btn btn-download">
+                                class="resume-btn btn-download">
                                 <i class="fas fa-download"></i>
                                 <span>Download Resume</span>
                             </a>
@@ -759,53 +799,50 @@
                     </div>
 
                     <!-- Right Main Content Panel -->
-                    <div class="resume-main-content">
+                    <div class="resume-right">
                         <!-- Professional Summary -->
-                        <div class="resume-panel-section">
-                            <h3 class="panel-section-title"><i class="fas fa-user-tie"></i> Professional Summary</h3>
-                            <p class="timeline-desc" style="font-size: 0.95rem; line-height: 1.7; color: rgba(255, 255, 255, 0.85);">
+                        <div class="resume-section">
+                            <h3 class="section-title"><i class="fas fa-user-tie"></i> Professional Summary</h3>
+                            <p class="resume-summary">
                                 I am a BCA student and aspiring Front-end Developer with a passion for web development and software engineering. I have knowledge of HTML, CSS, JavaScript, React, C, Python, Java, and MySQL. I enjoy building practical projects, learning new technologies, and improving my problem-solving skills. I am eager to apply my knowledge, gain practical experience, and grow as a software developer.
                             </p>
                         </div>
 
                         <!-- Education -->
-                        <div class="resume-panel-section">
-                            <h3 class="panel-section-title"><i class="fas fa-graduation-cap"></i> Education</h3>
-                            <div class="resume-timeline">
+                        <div class="resume-section">
+                            <h3 class="section-title"><i class="fas fa-graduation-cap"></i> Education</h3>
+                            <div class="timeline-box">
                                 <div class="timeline-item">
-                                    <div class="timeline-marker"></div>
-                                    <div class="timeline-content">
-                                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-info">
+                                        <div class="timeline-header">
                                             <span class="timeline-date">BCA (2024 - 2027)</span>
-                                            <span class="resume-badge-pill"><i class="fas fa-star"></i> CGPA: 9.02</span>
+                                            <span class="marks-badge"><i class="fas fa-star"></i> CGPA: 9.02</span>
                                         </div>
                                         <h4>Himalaya College of Professional Education</h4>
                                         <p class="timeline-org">Aryabhatta Knowledge University</p>
-                                        <div class="timeline-scores" style="margin-top: 10px; display: grid; gap: 8px;">
-                                            <span style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.75);"><i
-                                                    class="fas fa-chevron-right"
-                                                    style="color: var(--main-color); margin-right: 8px; font-size: 0.75rem;"></i>
-                                                Semester SGPA: 1st <strong>9.00</strong> | 2nd <strong>8.77</strong> | 3rd <strong>9.29</strong> | 4th <strong>9.04</strong></span>
+                                        <div class="score-list">
+                                            <span><i class="fas fa-chevron-right"></i> Semester SGPA: 1st <strong>9.00</strong> | 2nd <strong>8.77</strong> | 3rd <strong>9.29</strong> | 4th <strong>9.04</strong></span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="timeline-item">
-                                    <div class="timeline-marker"></div>
-                                    <div class="timeline-content">
-                                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-info">
+                                        <div class="timeline-header">
                                             <span class="timeline-date">Intermediate (12th) | 2022 - 2024</span>
-                                            <span class="resume-badge-pill" style="background: rgba(34, 197, 94, 0.12); color: #4ade80; border-color: rgba(34, 197, 94, 0.25);">Percentage: 59%</span>
+                                            <span class="marks-badge pass">Percentage: 59%</span>
                                         </div>
                                         <h4>M.R.S.D High School Bahuaramath, Saran</h4>
                                         <p class="timeline-org">Bihar School Examination Board (BSEB)</p>
                                     </div>
                                 </div>
                                 <div class="timeline-item">
-                                    <div class="timeline-marker"></div>
-                                    <div class="timeline-content">
-                                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-info">
+                                        <div class="timeline-header">
                                             <span class="timeline-date">Matriculation (10th) | 2021 - 2022</span>
-                                            <span class="resume-badge-pill" style="background: rgba(34, 197, 94, 0.12); color: #4ade80; border-color: rgba(34, 197, 94, 0.25);">Percentage: 42%</span>
+                                            <span class="marks-badge pass">Percentage: 42%</span>
                                         </div>
                                         <h4>M.R.S.D High School Bahuaramath, Saran</h4>
                                         <p class="timeline-org">Bihar School Examination Board (BSEB)</p>
@@ -815,91 +852,91 @@
                         </div>
 
                         <!-- Projects from Resume -->
-                        <div class="resume-panel-section">
-                            <h3 class="panel-section-title"><i class="fas fa-laptop-code"></i> Projects</h3>
-                            <div class="resume-projects-grid">
-                                <div class="resume-project-card">
-                                    <div class="resume-project-header">
+                        <div class="resume-section">
+                            <h3 class="section-title"><i class="fas fa-laptop-code"></i> Projects</h3>
+                            <div class="resume-projects">
+                                <div class="project-card">
+                                    <div class="project-top">
                                         <h4>Personal Portfolio Website</h4>
-                                        <div class="resume-project-tech"><i class="fas fa-layer-group"></i> HTML, CSS, JavaScript</div>
-                                        <p class="resume-project-desc">A modern, responsive portfolio website engineered to showcase my skills, academic achievements, and projects with an elegant dark glassmorphic design.</p>
+                                        <div class="project-tech"><i class="fas fa-layer-group"></i> HTML, CSS, JavaScript</div>
+                                        <p class="project-desc">A modern, responsive portfolio website engineered to showcase my skills, academic achievements, and projects with an elegant dark glassmorphic design.</p>
                                     </div>
-                                    <div class="resume-project-actions">
-                                        <a href="#home" class="resume-project-btn"><i class="fas fa-eye"></i> View Portfolio <i class="fas fa-arrow-up-right-from-square"></i></a>
-                                        <a href="https://github.com/Dhiraj-kumar73/My_Portfolio" target="_blank" rel="noopener noreferrer" class="resume-project-btn"><i class="fab fa-github"></i> GitHub Repository <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                    <div class="project-links">
+                                        <a href="#home" class="project-btn"><i class="fas fa-eye"></i> View Portfolio <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                        <a href="https://github.com/Dhiraj-kumar73/My_Portfolio" target="_blank" rel="noopener noreferrer" class="project-btn"><i class="fab fa-github"></i> GitHub Repository <i class="fas fa-arrow-up-right-from-square"></i></a>
                                     </div>
                                 </div>
 
-                                <div class="resume-project-card">
-                                    <div class="resume-project-header">
+                                <div class="project-card">
+                                    <div class="project-top">
                                         <h4>ShopScout E-commerce Platform</h4>
-                                        <div class="resume-project-tech"><i class="fas fa-layer-group"></i> HTML, CSS, JavaScript</div>
-                                        <p class="resume-project-desc">An online shopping and product discovery platform built with a modern UI, real-time responsive design, and intuitive product comparison features.</p>
+                                        <div class="project-tech"><i class="fas fa-layer-group"></i> HTML, CSS, JavaScript</div>
+                                        <p class="project-desc">An online shopping and product discovery platform built with a modern UI, real-time responsive design, and intuitive product comparison features.</p>
                                     </div>
-                                    <div class="resume-project-actions">
-                                        <a href="https://shopscout-beryl.vercel.app/" target="_blank" rel="noopener noreferrer" class="resume-project-btn"><i class="fas fa-external-link-alt"></i> Live Website <i class="fas fa-arrow-up-right-from-square"></i></a>
-                                        <a href="https://github.com/Dhiraj-kumar73/shopscout" target="_blank" rel="noopener noreferrer" class="resume-project-btn"><i class="fab fa-github"></i> GitHub Repository <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                    <div class="project-links">
+                                        <a href="https://shopscout-beryl.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-btn"><i class="fas fa-external-link-alt"></i> Live Website <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                        <a href="https://github.com/Dhiraj-kumar73/shopscout" target="_blank" rel="noopener noreferrer" class="project-btn"><i class="fab fa-github"></i> GitHub Repository <i class="fas fa-arrow-up-right-from-square"></i></a>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Technical Skills -->
-                        <div class="resume-panel-section">
-                            <h3 class="panel-section-title"><i class="fas fa-code"></i> Technical Skills</h3>
-                            <div class="resume-skills-categories">
-                                <div class="skills-category-group">
-                                    <span class="category-label">Programming Languages</span>
-                                    <div class="skills-tags-list">
-                                        <span class="skill-badge" style="border-color: rgba(59, 130, 246, 0.4);"><i class="fas fa-code" style="color: #60a5fa; margin-right: 6px;"></i> C</span>
-                                        <span class="skill-badge python"><i class="fab fa-python" style="margin-right: 6px;"></i> Python</span>
-                                        <span class="skill-badge java"><i class="fab fa-java" style="margin-right: 6px;"></i> Java (Basic)</span>
+                        <div class="resume-section">
+                            <h3 class="section-title"><i class="fas fa-code"></i> Technical Skills</h3>
+                            <div class="skills-wrapper">
+                                <div class="skill-group">
+                                    <span class="group-title">Programming Languages</span>
+                                    <div class="skill-list">
+                                        <span class="skill-tag c-lang"><i class="fas fa-code"></i> C</span>
+                                        <span class="skill-tag python"><i class="fab fa-python"></i> Python</span>
+                                        <span class="skill-tag java"><i class="fab fa-java"></i> Java (Basic)</span>
                                     </div>
                                 </div>
-                                <div class="skills-category-group">
-                                    <span class="category-label">Web Development</span>
-                                    <div class="skills-tags-list">
-                                        <span class="skill-badge html"><i class="fab fa-html5" style="margin-right: 6px;"></i> HTML5</span>
-                                        <span class="skill-badge css"><i class="fab fa-css3-alt" style="margin-right: 6px;"></i> CSS3</span>
-                                        <span class="skill-badge js"><i class="fab fa-js" style="margin-right: 6px;"></i> JavaScript</span>
-                                        <span class="skill-badge react"><i class="fab fa-react" style="margin-right: 6px;"></i> React</span>
+                                <div class="skill-group">
+                                    <span class="group-title">Web Development</span>
+                                    <div class="skill-list">
+                                        <span class="skill-tag html"><i class="fab fa-html5"></i> HTML5</span>
+                                        <span class="skill-tag css"><i class="fab fa-css3-alt"></i> CSS3</span>
+                                        <span class="skill-tag js"><i class="fab fa-js"></i> JavaScript</span>
+                                        <span class="skill-tag react"><i class="fab fa-react"></i> React</span>
                                     </div>
                                 </div>
-                                <div class="skills-category-group">
-                                    <span class="category-label">Database</span>
-                                    <div class="skills-tags-list">
-                                        <span class="skill-badge sql"><i class="fas fa-database" style="margin-right: 6px;"></i> MySQL</span>
+                                <div class="skill-group">
+                                    <span class="group-title">Database</span>
+                                    <div class="skill-list">
+                                        <span class="skill-tag sql"><i class="fas fa-database"></i> MySQL</span>
                                     </div>
                                 </div>
-                                <div class="skills-category-group">
-                                    <span class="category-label">Developer Tools</span>
-                                    <div class="skills-tags-list">
-                                        <span class="skill-badge" style="border-color: rgba(56, 189, 248, 0.3);"><i class="fas fa-terminal" style="color: #38bdf8; margin-right: 6px;"></i> VS Code</span>
-                                        <span class="skill-badge git"><i class="fab fa-git-alt" style="margin-right: 6px;"></i> Git</span>
-                                        <span class="skill-badge" style="border-color: rgba(255, 255, 255, 0.2);"><i class="fab fa-github" style="margin-right: 6px;"></i> GitHub</span>
-                                        <span class="skill-badge figma"><i class="fab fa-figma" style="margin-right: 6px;"></i> Figma</span>
+                                <div class="skill-group">
+                                    <span class="group-title">Developer Tools</span>
+                                    <div class="skill-list">
+                                        <span class="skill-tag vscode"><i class="fas fa-terminal"></i> VS Code</span>
+                                        <span class="skill-tag git"><i class="fab fa-git-alt"></i> Git</span>
+                                        <span class="skill-tag github"><i class="fab fa-github"></i> GitHub</span>
+                                        <span class="skill-tag figma"><i class="fab fa-figma"></i> Figma</span>
                                     </div>
                                 </div>
-                                <div class="skills-category-group">
-                                    <span class="category-label">Office Tools</span>
-                                    <div class="skills-tags-list">
-                                        <span class="skill-badge" style="border-color: rgba(37, 99, 235, 0.3);"><i class="fas fa-file-word" style="color: #3b82f6; margin-right: 6px;"></i> MS Word</span>
-                                        <span class="skill-badge" style="border-color: rgba(22, 163, 74, 0.3);"><i class="fas fa-file-excel" style="color: #22c55e; margin-right: 6px;"></i> MS Excel</span>
-                                        <span class="skill-badge" style="border-color: rgba(234, 88, 12, 0.3);"><i class="fas fa-file-powerpoint" style="color: #f97316; margin-right: 6px;"></i> MS PowerPoint</span>
+                                <div class="skill-group">
+                                    <span class="group-title">Office Tools</span>
+                                    <div class="skill-list">
+                                        <span class="skill-tag ms-word"><i class="fas fa-file-word"></i> MS Word</span>
+                                        <span class="skill-tag ms-excel"><i class="fas fa-file-excel"></i> MS Excel</span>
+                                        <span class="skill-tag ms-powerpoint"><i class="fas fa-file-powerpoint"></i> MS PowerPoint</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Certifications -->
-                        <div class="resume-panel-section">
-                            <h3 class="panel-section-title"><i class="fas fa-award"></i> Certifications</h3>
-                            <div class="resume-certs-grid">
-                                <div class="cert-badge-card">
-                                    <div class="cert-icon-container">
+                        <div class="resume-section">
+                            <h3 class="section-title"><i class="fas fa-award"></i> Certifications</h3>
+                            <div class="certs-list">
+                                <div class="cert-box">
+                                    <div class="cert-icon">
                                         <i class="fab fa-python"></i>
                                     </div>
-                                    <div class="cert-info-text">
+                                    <div class="cert-text">
                                         <h4>Simplilearn - Free Python Certificate</h4>
                                         <p>Python Fundamentals & Development</p>
                                     </div>
@@ -908,26 +945,22 @@
                         </div>
 
                         <!-- Soft Skills -->
-                        <div class="resume-panel-section">
-                            <h3 class="panel-section-title"><i class="fas fa-lightbulb"></i> Soft Skills</h3>
-                            <div class="hobbies-grid" style="display: flex; flex-wrap: wrap; gap: 10px;">
-                                <span class="skill-badge" style="background: rgba(99, 102, 241, 0.08); border-color: rgba(99, 102, 241, 0.25); color: #fff;"><i class="fas fa-comments" style="margin-right: 8px; color: var(--main-color);"></i> Communication</span>
-                                <span class="skill-badge" style="background: rgba(99, 102, 241, 0.08); border-color: rgba(99, 102, 241, 0.25); color: #fff;"><i class="fas fa-users" style="margin-right: 8px; color: var(--main-color);"></i> Teamwork</span>
-                                <span class="skill-badge" style="background: rgba(99, 102, 241, 0.08); border-color: rgba(99, 102, 241, 0.25); color: #fff;"><i class="fas fa-brain" style="margin-right: 8px; color: var(--main-color);"></i> Problem Solving</span>
-                                <span class="skill-badge" style="background: rgba(99, 102, 241, 0.08); border-color: rgba(99, 102, 241, 0.25); color: #fff;"><i class="fas fa-bolt" style="margin-right: 8px; color: var(--main-color);"></i> Quick Learning</span>
+                        <div class="resume-section">
+                            <h3 class="section-title"><i class="fas fa-lightbulb"></i> Soft Skills</h3>
+                            <div class="hobbies-list">
+                                <span class="skill-tag"><i class="fas fa-comments"></i> Communication</span>
+                                <span class="skill-tag"><i class="fas fa-users"></i> Teamwork</span>
+                                <span class="skill-tag"><i class="fas fa-brain"></i> Problem Solving</span>
+                                <span class="skill-tag"><i class="fas fa-bolt"></i> Quick Learning</span>
                             </div>
                         </div>
 
                         <!-- Languages -->
-                        <div class="resume-panel-section">
-                            <h3 class="panel-section-title"><i class="fas fa-language"></i> Languages</h3>
-                            <div class="languages-list" style="display: flex; gap: 15px;">
-                                <span class="skill-badge" style="border-color: rgba(99, 102, 241, 0.3); color: #fff;"><i
-                                        class="fas fa-globe" style="margin-right: 8px; color: var(--main-color);"></i>
-                                    Hindi</span>
-                                <span class="skill-badge" style="border-color: rgba(99, 102, 241, 0.3); color: #fff;"><i
-                                        class="fas fa-globe" style="margin-right: 8px; color: var(--main-color);"></i>
-                                    English</span>
+                        <div class="resume-section">
+                            <h3 class="section-title"><i class="fas fa-language"></i> Languages</h3>
+                            <div class="lang-list">
+                                <span class="skill-tag"><i class="fas fa-globe"></i> Hindi</span>
+                                <span class="skill-tag"><i class="fas fa-globe"></i> English</span>
                             </div>
                         </div>
                     </div>
@@ -1556,124 +1589,6 @@
         </div>
     </div>
 
-    <!-- All Projects Modal -->
-    <div id="all-projects-modal" class="modal all-projects-modal">
-        <div class="modal-content all-projects-modal-content glass-card">
-            <span class="close-modal">&times;</span>
-            <div class="modal-body all-projects-modal-body">
-                <div class="modal-header-section">
-                    <h2 class="section-title">My <span>Projects</span> Archive</h2>
-                    <p class="section-subtitle">A comprehensive collection of my software applications, developer
-                        utilities, and academic portals.</p>
-
-                    <!-- Search Control inside Modal -->
-                    <div class="search-container">
-                        <input type="text" id="project-modal-search"
-                            placeholder="Search by title, description or tech stack...">
-                        <i class="fas fa-search"></i>
-                    </div>
-
-                    <!-- Filter Controls inside Modal -->
-                    <div class="project-filters">
-                        <button class="filter-btn active" data-filter="all">All Projects</button>
-                        <button class="filter-btn" data-filter="react">React.js</button>
-                        <button class="filter-btn" data-filter="vanilla">Vanilla JS & UI</button>
-                    </div>
-
-                    <!-- Dynamic Results Bar -->
-                    <div class="archive-results-bar">
-                        <span class="results-label">Active Archive:</span>
-                        <span id="archive-count-badge" class="count-badge">Showing 3 of 3 Projects</span>
-                    </div>
-                </div>
-
-                <div class="project-container">
-                    <!-- ShopScout -->
-                    <div class="project-box glass-card" data-category="vanilla" data-title="ShopScout"
-                        data-description="India's premier product discovery & multi-store price comparison platform. Tracks real-time verified price drops, flash deals, and Amazon India offers across categories like Mobiles, Laptops, Audio, Gaming, and Fashion."
-                        data-tech="HTML5, CSS3, JavaScript, Price Comparison"
-                        data-img="assets/images/projects/shopscout.png" data-live="https://shopscout-beryl.vercel.app/"
-                        data-github="https://github.com/Dhiraj-kumar73/shopscout">
-                        <img src="assets/images/projects/shopscout.png" alt="ShopScout Price Comparison">
-                        <div class="project-info">
-                            <div class="tech-tags">
-                                <span>JavaScript</span>
-                                <span>Price Comparison</span>
-                            </div>
-                            <h3>ShopScout</h3>
-                            <p>India's premier product discovery & multi-store price comparison platform with real-time
-                                deals.</p>
-                            <div class="project-btns">
-                                <button class="btn view-details">View Details</button>
-                                <a href="https://shopscout-beryl.vercel.app/" target="_blank" rel="noopener noreferrer"
-                                    class="project-icon-btn" title="Live Preview"><i
-                                        class="fas fa-external-link-alt"></i></a>
-                                <a href="https://github.com/Dhiraj-kumar73/shopscout" target="_blank"
-                                    rel="noopener noreferrer" class="project-icon-btn" title="GitHub Code"><i
-                                        class="fab fa-github"></i></a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 1: University Hub -->
-                    <div class="project-box glass-card" data-category="react" data-title="University-Hub Project"
-                        data-description="A comprehensive academic portal for Bihar universities providing real-time access to syllabus, past exam questions, lecture notes, and university announcements."
-                        data-tech="React, Tailwind CSS"
-                        data-img="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop"
-                        data-live="https://bihar-university-hub.vercel.app"
-                        data-github="https://github.com/Dhiraj-kumar73/bihar-university-hub">
-                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop"
-                            alt="University-Hub Project">
-                        <div class="project-info">
-                            <div class="tech-tags">
-                                <span>React</span>
-                                <span>Tailwind CSS</span>
-                            </div>
-                            <h3>University-Hub Project</h3>
-                            <p>A comprehensive portal for Bihar universities with academic resources.</p>
-                            <div class="project-btns">
-                                <button class="btn view-details">View Details</button>
-                                <a href="https://bihar-university-hub.vercel.app" target="_blank"
-                                    rel="noopener noreferrer" class="project-icon-btn" title="Live Preview"><i
-                                        class="fas fa-external-link-alt"></i></a>
-                                <a href="https://github.com/Dhiraj-kumar73/bihar-university-hub" target="_blank"
-                                    rel="noopener noreferrer" class="project-icon-btn" title="GitHub Code"><i
-                                        class="fab fa-github"></i></a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 2: Interactive Developer Portfolio -->
-                    <div class="project-box glass-card" data-category="vanilla"
-                        data-title="Interactive Developer Portfolio"
-                        data-description="A high-performance modern developer portfolio engineered with dynamic canvas particles, glassmorphism design system, dark/light theme switching, and interactive modal archives."
-                        data-tech="HTML5, CSS3, JavaScript, Canvas API" data-img="assets/images/profile/about.png"
-                        data-live="https://dhiraj-portfolio-silk.vercel.app"
-                        data-github="https://github.com/Dhiraj-kumar73/My_Portfolio">
-                        <img src="assets/images/profile/about.png" alt="Interactive Developer Portfolio">
-                        <div class="project-info">
-                            <div class="tech-tags">
-                                <span>JavaScript</span>
-                                <span>UI/UX</span>
-                            </div>
-                            <h3>Developer Portfolio</h3>
-                            <p>Modern glassmorphism portfolio with dynamic ambient particles and theme engine.</p>
-                            <div class="project-btns">
-                                <button class="btn view-details">View Details</button>
-                                <a href="https://dhiraj-portfolio-silk.vercel.app" target="_blank"
-                                    rel="noopener noreferrer" class="project-icon-btn" title="Live Preview"><i
-                                        class="fas fa-external-link-alt"></i></a>
-                                <a href="https://github.com/Dhiraj-kumar73/My_Portfolio" target="_blank"
-                                    rel="noopener noreferrer" class="project-icon-btn" title="GitHub Code"><i
-                                        class="fab fa-github"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- Certificates Modal -->
     <div id="certificates-modal" class="modal certificates-modal">
         <div class="modal-content certificates-modal-content glass-card">
@@ -1695,187 +1610,83 @@
 
                 <div class="certificates-container">
                     <!-- Python for Beginners -->
-                    <div class="premium-cert-card cert-card" data-category="dev" style="animation-delay: 0.05s;">
-                        <div class="premium-cert-img-wrapper">
-                            <span class="cert-platform-badge">Simplilearn</span>
+                    <div class="cert-card" data-category="dev">
+                        <div class="cert-img">
+                            <span class="cert-badge">Simplilearn</span>
                             <img src="assets/images/certificates/cert-python.jpg" alt="Python for Beginners">
                         </div>
-                        <div class="premium-cert-info">
-                            <span class="cert-issuer-tag">SkillUp • ID: 10726110</span>
+                        <div class="cert-info">
+                            <span class="cert-tag">SkillUp • ID: 10726110</span>
                             <h3>Python for Beginners</h3>
                             <p>Foundations of Python programming, core data structures, algorithms, and development
                                 practices.</p>
-                            <div class="cert-view-cta">
+                            <div class="cert-btn">
                                 <span>View Certificate</span> <i class="fas fa-arrow-right"></i>
                             </div>
                         </div>
                     </div>
 
                     <!-- Ethical Hacking 101 -->
-                    <div class="premium-cert-card cert-card" data-category="dev" style="animation-delay: 0.1s;">
-                        <div class="premium-cert-img-wrapper">
-                            <span class="cert-platform-badge">Simplilearn</span>
+                    <div class="cert-card" data-category="dev">
+                        <div class="cert-img">
+                            <span class="cert-badge">Simplilearn</span>
                             <img src="assets/images/certificates/cert-ethical-hacking.jpg" alt="Ethical Hacking 101">
                         </div>
-                        <div class="premium-cert-info">
-                            <span class="cert-issuer-tag">SkillUp • ID: 10726568</span>
+                        <div class="cert-info">
+                            <span class="cert-tag">SkillUp • ID: 10726568</span>
                             <h3>Ethical Hacking 101</h3>
                             <p>Beginners guide to cybersecurity fundamentals, network defense, scanning, and protocols.
                             </p>
-                            <div class="cert-view-cta">
+                            <div class="cert-btn">
                                 <span>View Certificate</span> <i class="fas fa-arrow-right"></i>
                             </div>
                         </div>
                     </div>
 
                     <!-- KYP -->
-                    <div class="premium-cert-card cert-card" data-category="design" style="animation-delay: 0.15s;">
-                        <div class="premium-cert-img-wrapper">
-                            <span class="cert-platform-badge">BSDM</span>
+                    <div class="cert-card" data-category="design">
+                        <div class="cert-img">
+                            <span class="cert-badge">BSDM</span>
                             <img src="assets/images/certificates/cert-kyp.jpg" alt="KYP Certificate">
                         </div>
-                        <div class="premium-cert-info">
-                            <span class="cert-issuer-tag">Govt. of Bihar</span>
+                        <div class="cert-info">
+                            <span class="cert-tag">Govt. of Bihar</span>
                             <h3>Kushal Yuva Program (KYP)</h3>
                             <p>Certification in IT Literacy, Language Skills, and Soft Skills with high proficiency.</p>
-                            <div class="cert-view-cta">
+                            <div class="cert-btn">
                                 <span>View Certificate</span> <i class="fas fa-arrow-right"></i>
                             </div>
                         </div>
                     </div>
 
                     <!-- 2. Cultural -->
-                    <div class="premium-cert-card cert-card" data-category="achievements"
-                        style="animation-delay: 0.1s;">
-                        <div class="premium-cert-img-wrapper">
-                            <span class="cert-platform-badge">HCPE</span>
+                    <div class="cert-card" data-category="achievements">
+                        <div class="cert-img">
+                            <span class="cert-badge">HCPE</span>
                             <img src="assets/images/certificates/cert-cultural.jpg" alt="Cultural Program Winner">
                         </div>
-                        <div class="premium-cert-info">
-                            <span class="cert-issuer-tag">Himalaya College</span>
+                        <div class="cert-info">
+                            <span class="cert-tag">Himalaya College</span>
                             <h3>Cultural Program Winner</h3>
                             <p>Certificate of Appreciation for winning the Saraswati Puja Cultural Program.</p>
-                            <div class="cert-view-cta">
+                            <div class="cert-btn">
                                 <span>View Certificate</span> <i class="fas fa-arrow-right"></i>
                             </div>
                         </div>
                     </div>
 
                     <!-- 3. Rangoli -->
-                    <div class="premium-cert-card cert-card" data-category="achievements"
-                        style="animation-delay: 0.15s;">
-                        <div class="premium-cert-img-wrapper">
-                            <span class="cert-platform-badge">HCPE</span>
+                    <div class="cert-card" data-category="achievements">
+                        <div class="cert-img">
+                            <span class="cert-badge">HCPE</span>
                             <img src="assets/images/certificates/cert-rangoli.jpg" alt="Rangoli Competition Winner">
                         </div>
-                        <div class="premium-cert-info">
-                            <span class="cert-issuer-tag">Himalaya College</span>
+                        <div class="cert-info">
+                            <span class="cert-tag">Himalaya College</span>
                             <h3>Rangoli Competition Winner</h3>
                             <p>Awarded for creative excellence and artistic skill in the college Rangoli competition.
                             </p>
-                            <div class="cert-view-cta">
-                                <span>View Certificate</span> <i class="fas fa-arrow-right"></i>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 4. Frontend FCC -->
-                    <div class="premium-cert-card cert-card" data-category="dev" style="animation-delay: 0.2s;">
-                        <div class="premium-cert-img-wrapper">
-                            <span class="cert-platform-badge">FreeCodeCamp</span>
-                            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=2070&auto=format&fit=crop"
-                                alt="Frontend Development">
-                        </div>
-                        <div class="premium-cert-info">
-                            <span class="cert-issuer-tag">freeCodeCamp</span>
-                            <h3>Frontend Development</h3>
-                            <p>Comprehensive certification covering HTML5, CSS3, and JavaScript logic.</p>
-                            <div class="cert-view-cta">
-                                <span>View Certificate</span> <i class="fas fa-arrow-right"></i>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 5. React Udemy -->
-                    <div class="premium-cert-card cert-card" data-category="dev" style="animation-delay: 0.25s;">
-                        <div class="premium-cert-img-wrapper">
-                            <span class="cert-platform-badge">Udemy</span>
-                            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2070&auto=format&fit=crop"
-                                alt="React Masterclass">
-                        </div>
-                        <div class="premium-cert-info">
-                            <span class="cert-issuer-tag">Udemy Masterclass</span>
-                            <h3>React Masterclass</h3>
-                            <p>Advanced React patterns, Hooks, and State Management techniques.</p>
-                            <div class="cert-view-cta">
-                                <span>View Certificate</span> <i class="fas fa-arrow-right"></i>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 6. UI/UX Google -->
-                    <div class="premium-cert-card cert-card" data-category="design" style="animation-delay: 0.3s;">
-                        <div class="premium-cert-img-wrapper">
-                            <span class="cert-platform-badge">Google</span>
-                            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=2070&auto=format&fit=crop"
-                                alt="UI/UX Design">
-                        </div>
-                        <div class="premium-cert-info">
-                            <span class="cert-issuer-tag">Google UX Course</span>
-                            <h3>UI/UX Design Essentials</h3>
-                            <p>Focused on User-Centered Design, Wireframing, and Figma Prototyping.</p>
-                            <div class="cert-view-cta">
-                                <span>View Certificate</span> <i class="fas fa-arrow-right"></i>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 7. JS Algorithms FCC -->
-                    <div class="premium-cert-card cert-card" data-category="dev" style="animation-delay: 0.35s;">
-                        <div class="premium-cert-img-wrapper">
-                            <span class="cert-platform-badge">FreeCodeCamp</span>
-                            <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?q=80&w=1974&auto=format&fit=crop"
-                                alt="JavaScript Algorithms">
-                        </div>
-                        <div class="premium-cert-info">
-                            <span class="cert-issuer-tag">freeCodeCamp</span>
-                            <h3>JavaScript Algorithms</h3>
-                            <p>Data structures and complex problem-solving in JavaScript.</p>
-                            <div class="cert-view-cta">
-                                <span>View Certificate</span> <i class="fas fa-arrow-right"></i>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 8. Web Security Coursera -->
-                    <div class="premium-cert-card cert-card" data-category="dev" style="animation-delay: 0.4s;">
-                        <div class="premium-cert-img-wrapper">
-                            <span class="cert-platform-badge">Coursera</span>
-                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop"
-                                alt="Web Security">
-                        </div>
-                        <div class="premium-cert-info">
-                            <span class="cert-issuer-tag">Coursera Security</span>
-                            <h3>Web Security Specialist</h3>
-                            <p>Understanding and implementing security protocols for modern web apps.</p>
-                            <div class="cert-view-cta">
-                                <span>View Certificate</span> <i class="fas fa-arrow-right"></i>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 9. Cloud AWS -->
-                    <div class="premium-cert-card cert-card" data-category="dev" style="animation-delay: 0.45s;">
-                        <div class="premium-cert-img-wrapper">
-                            <span class="cert-platform-badge">AWS</span>
-                            <img src="https://images.unsplash.com/photo-1454165833767-027ffea9e77b?q=80&w=2070&auto=format&fit=crop"
-                                alt="Cloud Foundations">
-                        </div>
-                        <div class="premium-cert-info">
-                            <span class="cert-issuer-tag">AWS Infrastructure</span>
-                            <h3>Cloud Foundations</h3>
-                            <p>Basic principles of cloud computing and AWS infrastructure.</p>
-                            <div class="cert-view-cta">
+                            <div class="cert-btn">
                                 <span>View Certificate</span> <i class="fas fa-arrow-right"></i>
                             </div>
                         </div>
@@ -1904,11 +1715,11 @@
                 <div class="footer-social">
                     <a href="https://github.com/Dhiraj-kumar73" target="_blank" rel="noopener noreferrer"><i
                             class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/dhiraj-kumar-073075387?utm_source=share_via&utm_content=profile&utm_medium=member_android"
-                        target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.linkedin.com/in/dhiraj-kumar-073075387" target="_blank"
+                        rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
                     <a href="https://x.com/Dhiraj_Kumar73" target="_blank" rel="noopener noreferrer"><i
                             class="fab fa-twitter"></i></a>
-                    <a href="https://www.instagram.com/dhirajkumaryadav554?igsh=NThkaWFwc2xvOGR0" target="_blank"
+                    <a href="https://www.instagram.com/dhirajkumaryadav554" target="_blank"
                         rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
@@ -1940,10 +1751,10 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>© 2026 Dhiraj Kumar | Crafted with <i class="fas fa-heart text-red"></i></p>
+            <p>© 2026 Dhiraj Kumar | Crafted with <i class="fas fa-heart"></i></p>
         </div>
     </footer>
-    <script src="assets/js/script.js?v=10.2"></script>
+    <script src="assets/js/script.js?v=10.8"></script>
 </body>
 
 </html>

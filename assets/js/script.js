@@ -6,22 +6,6 @@ window.scrollTo(0, 0);
 document.documentElement.scrollTop = 0;
 document.body.scrollTop = 0;
 
-// Prevent background scrolling while preloader is active
-if (document.querySelector('#preloader')) {
-    document.body.style.overflow = 'hidden';
-    if (window.location.hash) {
-        history.replaceState(null, null, window.location.pathname + window.location.search);
-    }
-}
-
-window.addEventListener('pageshow', () => {
-    if (document.querySelector('#preloader')) {
-        window.scrollTo(0, 0);
-        document.documentElement.scrollTop = 0;
-        document.body.scrollTop = 0;
-    }
-});
-
 // --- Basic Selectors ---
 const menuIcon = document.querySelector('#menu-icon');
 const navbar = document.querySelector('.navbar');
@@ -334,7 +318,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!box) return;
                 projectModal.querySelector('#modal-title').textContent = box.dataset.title;
                 projectModal.querySelector('#modal-description').textContent = box.dataset.description;
-                projectModal.querySelector('#modal-image').src = box.dataset.img;
+                const modalImg = projectModal.querySelector('#modal-image');
+                modalImg.src = box.dataset.img;
+                modalImg.setAttribute('src', box.dataset.img);
+                if (box.dataset.img && box.dataset.img.includes('about.png')) {
+                    modalImg.style.objectPosition = '50% 12%';
+                } else {
+                    modalImg.style.objectPosition = 'center top';
+                }
                 
                 const liveLink = box.dataset.live;
                 const githubLink = box.dataset.github;
@@ -369,12 +360,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     tags.innerHTML += `<span>${t.trim()}</span>`;
                 });
 
-                // Close the allProjectsModal if it is open (so project detail modal is on top)
-                const allProjectsModal = document.querySelector('#all-projects-modal');
-                if (allProjectsModal && allProjectsModal.classList.contains('active')) {
-                    allProjectsModal.classList.remove('active');
-                }
-
                 projectModal.classList.add('active');
                 body.style.overflow = 'hidden';
             };
@@ -405,20 +390,56 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     }
 
-    // Resume Modal
+    // Resume Options & Detailed Modal
+    const resumeOptionsModal = document.querySelector('#resume-options-modal');
     const resumeModal = document.querySelector('#resume-modal');
     const resumeBtn = document.querySelector('#resume-btn');
-    if (resumeModal && resumeBtn) {
+    const openInteractiveResumeBtn = document.querySelector('#open-interactive-resume-btn');
+
+    if (resumeOptionsModal && resumeBtn) {
         resumeBtn.onclick = (e) => {
             e.preventDefault();
-            resumeModal.classList.add('active');
+            resumeOptionsModal.classList.add('active');
             body.style.overflow = 'hidden';
         };
 
-        resumeModal.querySelector('.close-modal').onclick = () => {
-            resumeModal.classList.remove('active');
-            body.style.overflow = 'auto';
-        };
+        const closeOptionsBtn = resumeOptionsModal.querySelector('.close-modal');
+        if (closeOptionsBtn) {
+            closeOptionsBtn.onclick = () => {
+                resumeOptionsModal.classList.remove('active');
+                body.style.overflow = 'auto';
+            };
+        }
+
+        // When "View Resume PDF" or "Download CV" is clicked, smoothly close options modal
+        resumeOptionsModal.querySelectorAll('.opt-view-pdf, .opt-download-pdf').forEach(link => {
+            link.addEventListener('click', () => {
+                setTimeout(() => {
+                    resumeOptionsModal.classList.remove('active');
+                    body.style.overflow = 'auto';
+                }, 300);
+            });
+        });
+
+        // Switch to Interactive Web Resume
+        if (openInteractiveResumeBtn && resumeModal) {
+            openInteractiveResumeBtn.onclick = (e) => {
+                e.preventDefault();
+                resumeOptionsModal.classList.remove('active');
+                resumeModal.classList.add('active');
+                body.style.overflow = 'hidden';
+            };
+        }
+    }
+
+    if (resumeModal) {
+        const closeResumeBtn = resumeModal.querySelector('.close-modal');
+        if (closeResumeBtn) {
+            closeResumeBtn.onclick = () => {
+                resumeModal.classList.remove('active');
+                body.style.overflow = 'auto';
+            };
+        }
     }
 
     // Close modals when clicking outside
@@ -538,11 +559,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // All Projects Modal
-    const allProjectsModal = document.querySelector('#all-projects-modal');
-    const viewAllProjectsBtn = document.querySelector('#view-all-projects-btn');
-    // Click listener bindings are moved to the consolidated handler below
-
     // Close modals when clicking outside
     window.addEventListener('click', (event) => {
         if (event.target === projectModal) {
@@ -551,6 +567,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (event.target === certModal) {
             certModal.classList.remove('active');
+            body.style.overflow = 'auto';
+        }
+        if (event.target === resumeOptionsModal) {
+            resumeOptionsModal.classList.remove('active');
             body.style.overflow = 'auto';
         }
         if (event.target === resumeModal) {
@@ -569,10 +589,6 @@ document.addEventListener('DOMContentLoaded', () => {
             certificatesModal.classList.remove('active');
             body.style.overflow = 'auto';
         }
-        if (event.target === allProjectsModal) {
-            allProjectsModal.classList.remove('active');
-            body.style.overflow = 'auto';
-        }
         if (event.target === allServicesModal) {
             allServicesModal.classList.remove('active');
             body.style.overflow = 'auto';
@@ -581,7 +597,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Certificates Filter Handler
     const filterBtns = document.querySelectorAll('.cert-filters .filter-btn');
-    const certCards = document.querySelectorAll('.premium-cert-card');
+    const certCards = document.querySelectorAll('.cert-card');
     
     filterBtns.forEach(btn => {
         btn.onclick = () => {
@@ -605,119 +621,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         };
     });
-
-    // All Projects Modal Filter, Search and Animation Handler
-    if (allProjectsModal) {
-        const searchInput = allProjectsModal.querySelector('#project-modal-search');
-        const projFilterBtns = allProjectsModal.querySelectorAll('.project-filters .filter-btn');
-        const projectBoxes = allProjectsModal.querySelectorAll('.project-container .project-box');
-        const projectContainer = allProjectsModal.querySelector('.project-container');
-
-        if (viewAllProjectsBtn) {
-            viewAllProjectsBtn.onclick = () => {
-                allProjectsModal.classList.add('active');
-                body.style.overflow = 'hidden';
-                // Small delay to allow modal display fade-in before staggered animation starts
-                setTimeout(animateProjectBoxes, 100);
-            };
-        }
-
-        const closeModalBtn = allProjectsModal.querySelector('.close-modal');
-        if (closeModalBtn) {
-            closeModalBtn.onclick = () => {
-                allProjectsModal.classList.remove('active');
-                body.style.overflow = 'auto';
-                // Reset card animations on close
-                projectBoxes.forEach(box => box.classList.remove('animate-show'));
-            };
-        }
-
-        // Create empty state element inside modal container
-        const noProjects = document.createElement('div');
-        noProjects.className = 'no-projects-found hide';
-        noProjects.style.display = 'none';
-        noProjects.innerHTML = `
-            <i class="fas fa-search-minus"></i>
-            <h3>No Projects Found</h3>
-            <p>Try adjusting your search keyword or selected category filter.</p>
-        `;
-        projectContainer.appendChild(noProjects);
-
-        function animateProjectBoxes() {
-            const visibleBoxes = Array.from(projectBoxes).filter(box => !box.classList.contains('hide'));
-            visibleBoxes.forEach((box, index) => {
-                box.classList.remove('animate-show');
-                box.style.transitionDelay = '0s';
-                box.offsetHeight; // trigger reflow
-                box.style.transitionDelay = `${index * 0.05}s`;
-                box.classList.add('animate-show');
-            });
-        }
-
-        function filterProjects() {
-            const searchTerm = searchInput.value.toLowerCase().trim();
-            const activeFilterBtn = allProjectsModal.querySelector('.project-filters .filter-btn.active');
-            const activeCategory = activeFilterBtn ? activeFilterBtn.dataset.filter : 'all';
-            let visibleCount = 0;
-
-            projectBoxes.forEach(box => {
-                const title = box.dataset.title.toLowerCase();
-                const description = box.dataset.description.toLowerCase();
-                const tech = box.dataset.tech.toLowerCase();
-                const category = box.dataset.category || 'all';
-
-                const matchesSearch = title.includes(searchTerm) || 
-                                      description.includes(searchTerm) || 
-                                      tech.includes(searchTerm);
-                
-                const matchesFilter = activeCategory === 'all' || category === activeCategory;
-
-                if (matchesSearch && matchesFilter) {
-                    box.classList.remove('hide');
-                    box.style.display = 'flex';
-                    visibleCount++;
-                } else {
-                    box.classList.add('hide');
-                    box.style.display = 'none';
-                    box.classList.remove('animate-show');
-                }
-            });
-
-            if (visibleCount === 0) {
-                noProjects.style.display = 'block';
-                noProjects.classList.remove('hide');
-            } else {
-                noProjects.style.display = 'none';
-                noProjects.classList.add('hide');
-            }
-
-            // Update Dynamic Results Badge
-            const countBadge = document.getElementById('archive-count-badge');
-            if (countBadge) {
-                countBadge.textContent = `Showing ${visibleCount} of ${projectBoxes.length} Projects`;
-            }
-
-            animateProjectBoxes();
-        }
-
-        if (searchInput) {
-            searchInput.addEventListener('input', filterProjects);
-        }
-
-        projFilterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                projFilterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                filterProjects();
-            });
-        });
-
-        // Set initial counter value
-        const countBadge = document.getElementById('archive-count-badge');
-        if (countBadge) {
-            countBadge.textContent = `Showing ${projectBoxes.length} of ${projectBoxes.length} Projects`;
-        }
-    }
 });
 
 // --- Service Card Flip ---
