@@ -313,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (projectModal) {
         document.querySelectorAll('.view-details').forEach(btn => {
             btn.onclick = (e) => {
-                e.stopPropagation(); // prevent click from bubbling to window (which closes allProjectsModal)
+                e.stopPropagation(); // Prevent click from bubbling to window
                 const box = e.target.closest('.project-box');
                 if (!box) return;
                 projectModal.querySelector('#modal-title').textContent = box.dataset.title;
@@ -379,6 +379,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 certModal.querySelector('#modal-cert-img').src = card.querySelector('img').src;
                 certModal.querySelector('#modal-cert-title').textContent = card.querySelector('h3').textContent;
                 certModal.querySelector('#modal-cert-desc').textContent = card.querySelector('p').textContent;
+                
+                // Handle optional official certificate PDF
+                const pdfLink = card.dataset.pdf;
+                const certActions = certModal.querySelector('#modal-cert-actions');
+                const certPdfLink = certModal.querySelector('#modal-cert-pdf-link');
+                if (pdfLink && certActions && certPdfLink) {
+                    certPdfLink.href = pdfLink;
+                    certActions.style.display = 'block';
+                } else if (certActions) {
+                    certActions.style.display = 'none';
+                }
+
                 certModal.classList.add('active');
                 body.style.overflow = 'hidden';
             };
@@ -386,7 +398,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         certModal.querySelector('.close-modal').onclick = () => {
             certModal.classList.remove('active');
-            body.style.overflow = 'auto';
+            const certArchive = document.querySelector('#certificates-modal');
+            if (!certArchive || !certArchive.classList.contains('active')) {
+                body.style.overflow = 'auto';
+            }
         };
     }
 
@@ -469,11 +484,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         galleryModal.querySelector('.close-modal').onclick = () => {
             galleryModal.classList.remove('active');
-            body.style.overflow = 'auto';
+            const memArchive = document.querySelector('#memories-modal');
+            if (!memArchive || !memArchive.classList.contains('active')) {
+                body.style.overflow = 'auto';
+            }
         };
     }
 
-    // Memories Modal (Direct Recruiter Access - Zero Friction)
+    // Memories Archive Modal
     const memoriesModal = document.querySelector('#memories-modal');
     const memoriesBtns = document.querySelectorAll('a[href="#memories"], a[href="#memories-modal"]');
     
@@ -567,7 +585,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (event.target === certModal) {
             certModal.classList.remove('active');
-            body.style.overflow = 'auto';
+            const certArchive = document.querySelector('#certificates-modal');
+            if (!certArchive || !certArchive.classList.contains('active')) {
+                body.style.overflow = 'auto';
+            }
         }
         if (event.target === resumeOptionsModal) {
             resumeOptionsModal.classList.remove('active');
@@ -579,7 +600,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (event.target === galleryModal) {
             galleryModal.classList.remove('active');
-            body.style.overflow = 'auto';
+            const memArchive = document.querySelector('#memories-modal');
+            if (!memArchive || !memArchive.classList.contains('active')) {
+                body.style.overflow = 'auto';
+            }
         }
         if (event.target === memoriesModal) {
             memoriesModal.classList.remove('active');
