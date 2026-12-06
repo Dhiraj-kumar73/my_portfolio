@@ -1,256 +1,248 @@
-// --- Force Page to Open from Start (Top) ---
+// Start from top when opening fresh without a section hash
 if ('scrollRestoration' in history) {
     history.scrollRestoration = 'manual';
 }
-window.scrollTo(0, 0);
-document.documentElement.scrollTop = 0;
-document.body.scrollTop = 0;
+if (!window.location.hash) {
+    window.scrollTo(0, 0);
+}
 
-// --- Basic Selectors ---
+// Main DOM elements
 const menuIcon = document.querySelector('#menu-icon');
 const navbar = document.querySelector('.navbar');
 const header = document.querySelector('header');
 const navLinks = document.querySelectorAll('.navbar a');
 const themeToggle = document.querySelector('#theme-toggle');
+const scrollProgress = document.getElementById('scroll-progress');
+const backToTop = document.querySelector('#back-to-top');
+const sections = document.querySelectorAll('section[id]');
 const body = document.body;
 
-// --- Dark/Light Mode ---
-// This function handles switching between themes
-const setTheme = (isLight) => {
+let particleColor = '#6366f1';
+
+// Dark / Light mode toggle
+function setTheme(isLight) {
     if (isLight) {
         body.classList.add('light-mode');
-        themeToggle?.classList.replace('fa-moon', 'fa-sun');
+        if (themeToggle) {
+            themeToggle.classList.replace('fa-moon', 'fa-sun');
+        }
+        particleColor = '#4f46e5';
     } else {
         body.classList.remove('light-mode');
-        themeToggle?.classList.replace('fa-sun', 'fa-moon');
+        if (themeToggle) {
+            themeToggle.classList.replace('fa-sun', 'fa-moon');
+        }
+        particleColor = '#6366f1';
     }
-};
+}
 
-// Check if user has a preference saved
 const savedTheme = localStorage.getItem('portfolio-theme');
-if (savedTheme === 'light') setTheme(true);
+if (savedTheme === 'light') {
+    setTheme(true);
+}
 
 if (themeToggle) {
-    themeToggle.onclick = () => {
+    themeToggle.addEventListener('click', () => {
         const isLight = body.classList.toggle('light-mode');
         setTheme(isLight);
         localStorage.setItem('portfolio-theme', isLight ? 'light' : 'dark');
-    };
+    });
 }
 
-// --- Mobile Menu ---
-// Open and close the menu on mobile devices
+// Mobile navbar menu
 if (menuIcon && navbar) {
-    menuIcon.onclick = () => {
+    menuIcon.addEventListener('click', () => {
         navbar.classList.toggle('active');
         menuIcon.classList.toggle('active');
-    };
+    });
 }
 
-// Close menu when a link is clicked
-navLinks.forEach(link => {
-    link.onclick = () => {
-        navbar?.classList.remove('active');
-        menuIcon?.classList.remove('active');
-    };
+navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+        if (navbar) navbar.classList.remove('active');
+        if (menuIcon) menuIcon.classList.remove('active');
+    });
 });
 
-// --- Typewriter Effect ---
+// Typewriter text effect
 const typingText = document.querySelector('.typing-text');
 if (typingText) {
-    const roles = ["Frontend Developer", "React.js Specialist", "BCA Student (9.0+ SGPA)", "UI/UX Designer"];
+    const roles = [
+        'Frontend Developer',
+        'React.js Developer',
+        'BCA Student (9.0+ SGPA)',
+        'UI/UX Designer'
+    ];
     let roleIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
 
-    function handleTyping() {
+    function typeLoop() {
         const currentRole = roles[roleIndex];
+
         if (isDeleting) {
-            typingText.textContent = currentRole.substring(0, charIndex - 1);
             charIndex--;
+            typingText.textContent = currentRole.substring(0, charIndex);
         } else {
-            typingText.textContent = currentRole.substring(0, charIndex + 1);
             charIndex++;
+            typingText.textContent = currentRole.substring(0, charIndex);
         }
 
-        let speed = isDeleting ? 50 : 100;
+        let delay = isDeleting ? 50 : 100;
 
         if (!isDeleting && charIndex === currentRole.length) {
             isDeleting = true;
-            speed = 2000; // Wait at the end
+            delay = 2000;
         } else if (isDeleting && charIndex === 0) {
             isDeleting = false;
             roleIndex = (roleIndex + 1) % roles.length;
-            speed = 500;
+            delay = 500;
         }
 
-        setTimeout(handleTyping, speed);
+        setTimeout(typeLoop, delay);
     }
-    handleTyping();
+
+    typeLoop();
 }
 
-// --- Scroll Animations ---
-// Using IntersectionObserver to animate elements when they appear on screen
-const observerOptions = { threshold: 0.1 };
+// Reveal animations on scroll
 const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
+    entries.forEach((entry) => {
         if (entry.isIntersecting) {
             entry.target.classList.add('revealed');
-            
-            // Stagger animation for items inside a container
-            const items = entry.target.querySelectorAll('.service-box, .project-box, .skill-item, .info-box, .timeline-item');
-            items.forEach((item, index) => {
-                setTimeout(() => {
-                    item.style.opacity = "1";
-                    item.style.transform = "translateY(0)";
-                }, index * 100);
-            });
-            // Stop observing once revealed to prevent jittering loops
             revealObserver.unobserve(entry.target);
         }
     });
-}, observerOptions);
+}, { threshold: 0.08 });
 
-document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
-
-// --- 3D Card Tilt ---
-const cards = document.querySelectorAll('.service-box, .skill-box');
-cards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const rotateX = (y - centerY) / 10;
-        const rotateY = (centerX - x) / 10;
-
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
-    });
-
-    card.addEventListener('mouseleave', () => {
-        card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)`;
-    });
+document.querySelectorAll('[data-reveal]').forEach((el) => {
+    revealObserver.observe(el);
 });
 
-// --- Particle Background ---
-// Creates a simple floating dot background on the canvas
+// Background particles canvas
 const canvas = document.getElementById('particles-canvas');
-const ctx = canvas?.getContext('2d');
+const ctx = canvas ? canvas.getContext('2d') : null;
 
 if (canvas && ctx) {
     let particles = [];
-    let w, h;
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let lastWidth = width;
 
     function initParticles() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
         particles = [];
-        // Create 80 particles with random positions and speeds
-        for (let i = 0; i < 80; i++) {
+
+        for (let i = 0; i < 65; i++) {
             particles.push({
-                x: Math.random() * w,
-                y: Math.random() * h,
+                x: Math.random() * width,
+                y: Math.random() * height,
                 size: Math.random() * 2 + 1,
-                vx: (Math.random() - 0.5) * 0.5,
-                vy: (Math.random() - 0.5) * 0.5
+                vx: (Math.random() - 0.5) * 0.45,
+                vy: (Math.random() - 0.5) * 0.45
             });
         }
     }
 
     function animateParticles() {
-        ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = getComputedStyle(body).getPropertyValue('--main-color');
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = particleColor;
         ctx.globalAlpha = 0.2;
 
-        particles.forEach(p => {
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
             p.x += p.vx;
             p.y += p.vy;
 
-            // Bounce off edges
-            if (p.x < 0 || p.x > w) p.vx *= -1;
-            if (p.y < 0 || p.y > h) p.vy *= -1;
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
 
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
             ctx.fill();
-        });
+        }
 
         requestAnimationFrame(animateParticles);
     }
 
-    window.addEventListener('resize', initParticles);
+    // Only reset particles if screen width actually changes (avoids mobile URL-bar jump)
+    window.addEventListener('resize', () => {
+        if (window.innerWidth !== lastWidth) {
+            lastWidth = window.innerWidth;
+            initParticles();
+        }
+    }, { passive: true });
+
     initParticles();
     animateParticles();
 }
 
-// --- Scroll Effects ---
-window.addEventListener('scroll', () => {
-    // Scroll Progress Bar Update
-    const scrollProgress = document.getElementById('scroll-progress');
+// Smooth scroll handler using requestAnimationFrame (no layout thrashing)
+let scrollTicking = false;
+
+function updateOnScroll() {
+    scrollTicking = false;
+
+    const scrollY = window.scrollY || document.documentElement.scrollTop;
+    const totalHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progressRatio = totalHeight > 0 ? Math.min(1, Math.max(0, scrollY / totalHeight)) : 0;
+
+    let currentSection = '';
+    for (let i = 0; i < sections.length; i++) {
+        const sec = sections[i];
+        const secTop = sec.offsetTop - 160;
+        const secHeight = sec.offsetHeight;
+        if (scrollY >= secTop && scrollY < secTop + secHeight) {
+            currentSection = sec.getAttribute('id');
+            break;
+        }
+    }
+
     if (scrollProgress) {
-        const totalHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const progress = totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
-        scrollProgress.style.width = `${progress}%`;
+        scrollProgress.style.transform = `scaleX(${progressRatio})`;
     }
 
-    // Header background change on scroll
     if (header) {
-        if (window.scrollY > 30) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
-        }
+        header.classList.toggle('scrolled', scrollY > 30);
     }
 
-    // Active link highlighting based on current section
-    let currentSection = "";
-    const sections = document.querySelectorAll('section[id]');
-    const scrollPos = window.pageYOffset || document.documentElement.scrollTop;
-    
-    sections.forEach((section) => {
-        const sectionTop = section.offsetTop - 150;
-        const sectionHeight = section.offsetHeight;
-        if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
-            currentSection = section.getAttribute("id");
-        }
-    });
+    if (backToTop) {
+        backToTop.classList.toggle('show', scrollY > 500);
+    }
 
     navLinks.forEach((link) => {
-        link.classList.remove("active");
-        const href = link.getAttribute("href");
-        if (currentSection && href === `#${currentSection}`) {
-            link.classList.add("active");
-        }
+        const href = link.getAttribute('href');
+        link.classList.toggle('active', Boolean(currentSection && href === `#${currentSection}`));
     });
+}
 
-    // Back to top button visibility
-    const backToTop = document.querySelector('#back-to-top');
-    if (backToTop) {
-        if (window.scrollY > 500) {
-            backToTop.classList.add('show');
-        } else {
-            backToTop.classList.remove('show');
-        }
+window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+        requestAnimationFrame(updateOnScroll);
+        scrollTicking = true;
     }
-});
+}, { passive: true });
 
-// --- Live Time in Patna (IST) ---
+// Run once on load
+updateOnScroll();
+
+// Live Patna (IST) time in footer
 function updateTime() {
     const timeText = document.getElementById('time-text');
     const timeIcon = document.getElementById('time-icon');
-    
+
     if (timeText && timeIcon) {
         const now = new Date();
         const timeString = now.toLocaleTimeString('en-US', {
             timeZone: 'Asia/Kolkata',
-            hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true
         });
         timeText.textContent = `${timeString} (Patna, India)`;
 
-        // Update sun/moon icon based on time
         const hour = now.getHours();
         if (hour >= 6 && hour < 18) {
             timeIcon.innerHTML = '<i class="fas fa-sun" style="color: #fbbf24;"></i>';
@@ -262,23 +254,21 @@ function updateTime() {
 setInterval(updateTime, 1000);
 updateTime();
 
-// --- Contact Form ---
+// Contact form submission
 const contactForm = document.querySelector('.contact-form-card form');
 if (contactForm) {
     contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const btn = contactForm.querySelector('button');
         const originalBtnText = btn.innerHTML;
-        
+
         btn.innerHTML = 'Sending... <i class="fas fa-spinner fa-spin"></i>';
         btn.disabled = true;
 
-        const formData = new FormData(contactForm);
-        
         try {
             const response = await fetch(contactForm.action, {
                 method: 'POST',
-                body: formData,
+                body: new FormData(contactForm),
                 headers: { 'Accept': 'application/json' }
             });
 
@@ -292,9 +282,9 @@ if (contactForm) {
                     btn.disabled = false;
                 }, 3000);
             } else {
-                throw new Error('Error');
+                throw new Error('Failed to send');
             }
-        } catch (error) {
+        } catch (err) {
             btn.innerHTML = 'Failed! <i class="fas fa-times"></i>';
             btn.classList.add('btn-error');
             setTimeout(() => {
@@ -306,37 +296,69 @@ if (contactForm) {
     });
 }
 
-// --- Project & Certificate Modals ---
+// Helper functions to open and close modals cleanly
+function openModal(modal) {
+    if (!modal) return;
+    modal.classList.add('active');
+    body.style.overflow = 'hidden';
+}
+
+function closeModal(modal, keepLockedIfOpen) {
+    if (!modal) return;
+    modal.classList.remove('active');
+    if (keepLockedIfOpen && keepLockedIfOpen.classList.contains('active')) {
+        return;
+    }
+    body.style.overflow = 'auto';
+}
+
+// Modals, filters, and stats counter
 document.addEventListener('DOMContentLoaded', () => {
-    // Project Modal
     const projectModal = document.querySelector('#project-modal');
+    const certModal = document.querySelector('#cert-modal');
+    const certificatesModal = document.querySelector('#certificates-modal');
+    const resumeOptionsModal = document.querySelector('#resume-options-modal');
+    const resumeModal = document.querySelector('#resume-modal');
+    const galleryModal = document.querySelector('#gallery-modal');
+    const memoriesModal = document.querySelector('#memories-modal');
+    const allServicesModal = document.querySelector('#all-services-modal');
+
+    // Project Details Modal
     if (projectModal) {
-        document.querySelectorAll('.view-details').forEach(btn => {
-            btn.onclick = (e) => {
-                e.stopPropagation(); // Prevent click from bubbling to window
-                const box = e.target.closest('.project-box');
+        const modalLive = projectModal.querySelector('#modal-live');
+        const modalGithub = projectModal.querySelector('#modal-github');
+
+        document.querySelectorAll('.view-details').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const box = btn.closest('.project-box');
                 if (!box) return;
-                projectModal.querySelector('#modal-title').textContent = box.dataset.title;
-                projectModal.querySelector('#modal-description').textContent = box.dataset.description;
+
+                projectModal.querySelector('#modal-title').textContent = box.dataset.title || '';
+                projectModal.querySelector('#modal-description').textContent = box.dataset.description || '';
+
                 const modalImg = projectModal.querySelector('#modal-image');
-                modalImg.src = box.dataset.img;
-                modalImg.setAttribute('src', box.dataset.img);
-                if (box.dataset.img && box.dataset.img.includes('about.png')) {
-                    modalImg.style.objectPosition = '50% 12%';
-                } else {
-                    modalImg.style.objectPosition = 'center top';
-                }
-                
+                modalImg.src = box.dataset.img || '';
+                modalImg.style.objectPosition = (box.dataset.img && box.dataset.img.includes('about.png'))
+                    ? '50% 12%'
+                    : 'center top';
+
                 const liveLink = box.dataset.live;
                 const githubLink = box.dataset.github;
-                const modalLive = projectModal.querySelector('#modal-live');
-                const modalGithub = projectModal.querySelector('#modal-github');
 
-                if (liveLink && liveLink !== '#' && !liveLink.includes('example.com')) {
+                if (liveLink && liveLink !== '#') {
                     modalLive.href = liveLink;
                     modalLive.innerHTML = 'Live Demo <i class="fas fa-external-link-alt"></i>';
                     modalLive.style.pointerEvents = 'auto';
                     modalLive.style.opacity = '1';
+
+                    if (liveLink.startsWith('#')) {
+                        modalLive.removeAttribute('target');
+                        modalLive.removeAttribute('rel');
+                    } else {
+                        modalLive.target = '_blank';
+                        modalLive.rel = 'noopener noreferrer';
+                    }
                 } else {
                     modalLive.href = '#';
                     modalLive.innerHTML = 'In Progress <i class="fas fa-clock"></i>';
@@ -344,46 +366,46 @@ document.addEventListener('DOMContentLoaded', () => {
                     modalLive.style.opacity = '0.65';
                 }
 
-                if (githubLink && !githubLink.includes('example.com')) {
-                    modalGithub.href = githubLink;
-                    modalGithub.style.pointerEvents = 'auto';
-                    modalGithub.style.opacity = '1';
-                } else {
-                    modalGithub.href = 'https://github.com/Dhiraj-kumar73';
-                    modalGithub.style.pointerEvents = 'auto';
-                    modalGithub.style.opacity = '1';
-                }
+                modalGithub.href = githubLink || 'https://github.com/Dhiraj-kumar73';
+                modalGithub.target = '_blank';
+                modalGithub.rel = 'noopener noreferrer';
 
                 const tags = projectModal.querySelector('#modal-tags');
                 tags.innerHTML = '';
-                box.dataset.tech.split(',').forEach(t => {
-                    tags.innerHTML += `<span>${t.trim()}</span>`;
+                (box.dataset.tech || '').split(',').forEach((tech) => {
+                    if (tech.trim()) {
+                        const span = document.createElement('span');
+                        span.textContent = tech.trim();
+                        tags.appendChild(span);
+                    }
                 });
 
-                projectModal.classList.add('active');
-                body.style.overflow = 'hidden';
-            };
+                openModal(projectModal);
+            });
         });
 
-        projectModal.querySelector('.close-modal').onclick = () => {
-            projectModal.classList.remove('active');
-            body.style.overflow = 'auto';
-        };
+        modalLive.addEventListener('click', () => {
+            if (modalLive.getAttribute('href').startsWith('#')) {
+                closeModal(projectModal);
+            }
+        });
+
+        const closeBtn = projectModal.querySelector('.close-modal');
+        if (closeBtn) closeBtn.onclick = () => closeModal(projectModal);
     }
 
-    // Certificate Lightbox
-    const certModal = document.querySelector('#cert-modal');
+    // Certificate Preview Lightbox
     if (certModal) {
-        document.querySelectorAll('.cert-card').forEach(card => {
-            card.onclick = () => {
+        document.querySelectorAll('.cert-card').forEach((card) => {
+            card.addEventListener('click', () => {
                 certModal.querySelector('#modal-cert-img').src = card.querySelector('img').src;
                 certModal.querySelector('#modal-cert-title').textContent = card.querySelector('h3').textContent;
                 certModal.querySelector('#modal-cert-desc').textContent = card.querySelector('p').textContent;
-                
-                // Handle optional official certificate PDF
+
                 const pdfLink = card.dataset.pdf;
                 const certActions = certModal.querySelector('#modal-cert-actions');
                 const certPdfLink = certModal.querySelector('#modal-cert-pdf-link');
+
                 if (pdfLink && certActions && certPdfLink) {
                     certPdfLink.href = pdfLink;
                     certActions.style.display = 'block';
@@ -391,143 +413,127 @@ document.addEventListener('DOMContentLoaded', () => {
                     certActions.style.display = 'none';
                 }
 
-                certModal.classList.add('active');
-                body.style.overflow = 'hidden';
-            };
+                openModal(certModal);
+            });
         });
 
-        certModal.querySelector('.close-modal').onclick = () => {
-            certModal.classList.remove('active');
-            const certArchive = document.querySelector('#certificates-modal');
-            if (!certArchive || !certArchive.classList.contains('active')) {
-                body.style.overflow = 'auto';
-            }
-        };
+        const closeBtn = certModal.querySelector('.close-modal');
+        if (closeBtn) closeBtn.onclick = () => closeModal(certModal, certificatesModal);
     }
 
-    // Resume Options & Detailed Modal
-    const resumeOptionsModal = document.querySelector('#resume-options-modal');
-    const resumeModal = document.querySelector('#resume-modal');
+    // Certificates Archive Modal & Filter
+    if (certificatesModal) {
+        const viewAllCertsBtn = document.querySelector('#view-all-certs-btn');
+        if (viewAllCertsBtn) {
+            viewAllCertsBtn.onclick = () => openModal(certificatesModal);
+        }
+
+        const closeBtn = certificatesModal.querySelector('.close-modal');
+        if (closeBtn) closeBtn.onclick = () => closeModal(certificatesModal);
+    }
+
+    const certFilterBtns = document.querySelectorAll('.cert-filters .filter-btn');
+    const certCards = document.querySelectorAll('.cert-card');
+    certFilterBtns.forEach((btn) => {
+        btn.onclick = () => {
+            certFilterBtns.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const filterValue = btn.dataset.filter;
+            certCards.forEach((card) => {
+                if (filterValue === 'all' || card.dataset.category === filterValue) {
+                    card.classList.remove('hide');
+                } else {
+                    card.classList.add('hide');
+                }
+            });
+        };
+    });
+
+    // Resume Options & Interactive Resume Modal
     const resumeBtn = document.querySelector('#resume-btn');
     const openInteractiveResumeBtn = document.querySelector('#open-interactive-resume-btn');
 
     if (resumeOptionsModal && resumeBtn) {
         resumeBtn.onclick = (e) => {
             e.preventDefault();
-            resumeOptionsModal.classList.add('active');
-            body.style.overflow = 'hidden';
+            openModal(resumeOptionsModal);
         };
 
-        const closeOptionsBtn = resumeOptionsModal.querySelector('.close-modal');
-        if (closeOptionsBtn) {
-            closeOptionsBtn.onclick = () => {
-                resumeOptionsModal.classList.remove('active');
-                body.style.overflow = 'auto';
-            };
-        }
+        const closeBtn = resumeOptionsModal.querySelector('.close-modal');
+        if (closeBtn) closeBtn.onclick = () => closeModal(resumeOptionsModal);
 
-        // When "View Resume PDF" or "Download CV" is clicked, smoothly close options modal
-        resumeOptionsModal.querySelectorAll('.opt-view-pdf, .opt-download-pdf').forEach(link => {
+        resumeOptionsModal.querySelectorAll('.opt-view-pdf, .opt-download-pdf').forEach((link) => {
             link.addEventListener('click', () => {
-                setTimeout(() => {
-                    resumeOptionsModal.classList.remove('active');
-                    body.style.overflow = 'auto';
-                }, 300);
+                setTimeout(() => closeModal(resumeOptionsModal), 300);
             });
         });
 
-        // Switch to Interactive Web Resume
         if (openInteractiveResumeBtn && resumeModal) {
             openInteractiveResumeBtn.onclick = (e) => {
                 e.preventDefault();
                 resumeOptionsModal.classList.remove('active');
-                resumeModal.classList.add('active');
-                body.style.overflow = 'hidden';
+                openModal(resumeModal);
             };
         }
     }
 
     if (resumeModal) {
-        const closeResumeBtn = resumeModal.querySelector('.close-modal');
-        if (closeResumeBtn) {
-            closeResumeBtn.onclick = () => {
-                resumeModal.classList.remove('active');
-                body.style.overflow = 'auto';
-            };
-        }
+        const closeBtn = resumeModal.querySelector('.close-modal');
+        if (closeBtn) closeBtn.onclick = () => closeModal(resumeModal);
+
+        // Close resume modal if user clicks "View My Portfolio" (#home)
+        resumeModal.querySelectorAll('a[href^="#"]').forEach((link) => {
+            link.addEventListener('click', () => closeModal(resumeModal));
+        });
     }
 
-    // Close modals when clicking outside
-    // Memories/Gallery Modal
-    const galleryModal = document.querySelector('#gallery-modal');
+    // Gallery Lightbox
     if (galleryModal) {
-        document.querySelectorAll('.gallery-item').forEach(item => {
-            item.onclick = () => {
+        document.querySelectorAll('.gallery-item').forEach((item) => {
+            item.addEventListener('click', () => {
                 const img = item.querySelector('img');
                 const tag = item.querySelector('.gallery-tag') || item.querySelector('.gallery-card-badge');
                 const title = item.querySelector('h4');
                 const desc = item.querySelector('p');
 
                 if (img) galleryModal.querySelector('#modal-gallery-img').src = img.src;
-                const modalTag = galleryModal.querySelector('#modal-gallery-tag');
-                const modalTitle = galleryModal.querySelector('#modal-gallery-title');
-                const modalDesc = galleryModal.querySelector('#modal-gallery-desc');
+                if (tag) galleryModal.querySelector('#modal-gallery-tag').textContent = tag.textContent.trim();
+                if (title) galleryModal.querySelector('#modal-gallery-title').textContent = title.textContent.trim();
+                if (desc) galleryModal.querySelector('#modal-gallery-desc').textContent = desc.textContent.trim();
 
-                if (modalTag && tag) modalTag.textContent = tag.textContent.trim();
-                if (modalTitle && title) modalTitle.textContent = title.textContent.trim();
-                if (modalDesc && desc) modalDesc.textContent = desc.textContent.trim();
-
-                galleryModal.classList.add('active');
-                body.style.overflow = 'hidden';
-            };
+                openModal(galleryModal);
+            });
         });
 
-        galleryModal.querySelector('.close-modal').onclick = () => {
-            galleryModal.classList.remove('active');
-            const memArchive = document.querySelector('#memories-modal');
-            if (!memArchive || !memArchive.classList.contains('active')) {
-                body.style.overflow = 'auto';
-            }
-        };
+        const closeBtn = galleryModal.querySelector('.close-modal');
+        if (closeBtn) closeBtn.onclick = () => closeModal(galleryModal, memoriesModal);
     }
 
-    // Memories Archive Modal
-    const memoriesModal = document.querySelector('#memories-modal');
-    const memoriesBtns = document.querySelectorAll('a[href="#memories"], a[href="#memories-modal"]');
-    
+    // Memories Archive Modal & Filter
     if (memoriesModal) {
-        memoriesBtns.forEach(btn => {
+        document.querySelectorAll('a[href="#memories"], a[href="#memories-modal"]').forEach((btn) => {
             btn.onclick = (e) => {
                 e.preventDefault();
-                memoriesModal.classList.add('active');
-                body.style.overflow = 'hidden';
+                openModal(memoriesModal);
             };
         });
 
-        const memCloseBtn = memoriesModal.querySelector('.close-modal');
-        if (memCloseBtn) {
-            memCloseBtn.onclick = () => {
-                memoriesModal.classList.remove('active');
-                body.style.overflow = 'auto';
-            };
-        }
+        const closeBtn = memoriesModal.querySelector('.close-modal');
+        if (closeBtn) closeBtn.onclick = () => closeModal(memoriesModal);
 
-        // Memories Filters Handler
         const memFilterBtns = memoriesModal.querySelectorAll('.memories-filters .filter-btn');
         const galleryItems = memoriesModal.querySelectorAll('.gallery-container .gallery-item');
-        
-        memFilterBtns.forEach(btn => {
+
+        memFilterBtns.forEach((btn) => {
             btn.onclick = () => {
-                memFilterBtns.forEach(b => b.classList.remove('active'));
+                memFilterBtns.forEach((b) => b.classList.remove('active'));
                 btn.classList.add('active');
-                
+
                 const filterValue = btn.dataset.filter;
-                
-                galleryItems.forEach(item => {
+                galleryItems.forEach((item) => {
                     if (filterValue === 'all' || item.dataset.category === filterValue) {
                         item.style.display = '';
-                        item.style.opacity = '1';
-                        item.style.transform = 'translateY(0)';
                     } else {
                         item.style.display = 'none';
                     }
@@ -536,157 +542,67 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Certificates Modal
-    const certificatesModal = document.querySelector('#certificates-modal');
-    const viewAllCertsBtn = document.querySelector('#view-all-certs-btn');
-    if (certificatesModal && viewAllCertsBtn) {
-        viewAllCertsBtn.onclick = () => {
-            certificatesModal.classList.add('active');
-            body.style.overflow = 'hidden';
-        };
-
-        certificatesModal.querySelector('.close-modal').onclick = () => {
-            certificatesModal.classList.remove('active');
-            body.style.overflow = 'auto';
-        };
-    }
-
     // All Services Modal
-    const allServicesModal = document.querySelector('#all-services-modal');
-    const viewAllServicesBtn = document.querySelector('#view-all-services-btn');
-
-    if (allServicesModal && viewAllServicesBtn) {
-        viewAllServicesBtn.onclick = () => {
-            allServicesModal.classList.add('active');
-            body.style.overflow = 'hidden';
-        };
-
-        const closeServicesModalBtn = allServicesModal.querySelector('.close-modal');
-        if (closeServicesModalBtn) {
-            closeServicesModalBtn.onclick = () => {
-                allServicesModal.classList.remove('active');
-                body.style.overflow = 'auto';
-            };
+    if (allServicesModal) {
+        const viewAllServicesBtn = document.querySelector('#view-all-services-btn');
+        if (viewAllServicesBtn) {
+            viewAllServicesBtn.onclick = () => openModal(allServicesModal);
         }
 
-        allServicesModal.querySelectorAll('.modal-service-cta').forEach(btn => {
-            btn.onclick = () => {
-                allServicesModal.classList.remove('active');
-                body.style.overflow = 'auto';
-            };
+        const closeBtn = allServicesModal.querySelector('.close-modal');
+        if (closeBtn) closeBtn.onclick = () => closeModal(allServicesModal);
+
+        allServicesModal.querySelectorAll('.modal-service-cta').forEach((btn) => {
+            btn.onclick = () => closeModal(allServicesModal);
         });
     }
 
-    // Close modals when clicking outside
-    window.addEventListener('click', (event) => {
-        if (event.target === projectModal) {
-            projectModal.classList.remove('active');
-            body.style.overflow = 'auto';
-        }
-        if (event.target === certModal) {
-            certModal.classList.remove('active');
-            const certArchive = document.querySelector('#certificates-modal');
-            if (!certArchive || !certArchive.classList.contains('active')) {
-                body.style.overflow = 'auto';
-            }
-        }
-        if (event.target === resumeOptionsModal) {
-            resumeOptionsModal.classList.remove('active');
-            body.style.overflow = 'auto';
-        }
-        if (event.target === resumeModal) {
-            resumeModal.classList.remove('active');
-            body.style.overflow = 'auto';
-        }
-        if (event.target === galleryModal) {
-            galleryModal.classList.remove('active');
-            const memArchive = document.querySelector('#memories-modal');
-            if (!memArchive || !memArchive.classList.contains('active')) {
-                body.style.overflow = 'auto';
-            }
-        }
-        if (event.target === memoriesModal) {
-            memoriesModal.classList.remove('active');
-            body.style.overflow = 'auto';
-        }
-        if (event.target === certificatesModal) {
-            certificatesModal.classList.remove('active');
-            body.style.overflow = 'auto';
-        }
-        if (event.target === allServicesModal) {
-            allServicesModal.classList.remove('active');
-            body.style.overflow = 'auto';
-        }
+    // Close modal when clicking outside the content box
+    window.addEventListener('click', (e) => {
+        if (e.target === projectModal) closeModal(projectModal);
+        if (e.target === certModal) closeModal(certModal, certificatesModal);
+        if (e.target === resumeOptionsModal) closeModal(resumeOptionsModal);
+        if (e.target === resumeModal) closeModal(resumeModal);
+        if (e.target === galleryModal) closeModal(galleryModal, memoriesModal);
+        if (e.target === memoriesModal) closeModal(memoriesModal);
+        if (e.target === certificatesModal) closeModal(certificatesModal);
+        if (e.target === allServicesModal) closeModal(allServicesModal);
     });
 
-    // Certificates Filter Handler
-    const filterBtns = document.querySelectorAll('.cert-filters .filter-btn');
-    const certCards = document.querySelectorAll('.cert-card');
-    
-    filterBtns.forEach(btn => {
-        btn.onclick = () => {
-            // Remove active class from all buttons
-            filterBtns.forEach(b => b.classList.remove('active'));
-            // Add active class to current button
-            btn.classList.add('active');
-            
-            const filterValue = btn.dataset.filter;
-            
-            certCards.forEach(card => {
-                if (filterValue === 'all' || card.dataset.category === filterValue) {
-                    card.classList.remove('hide');
-                    // Restart animation
-                    card.style.animation = 'none';
-                    card.offsetHeight; /* trigger reflow */
-                    card.style.animation = null;
-                } else {
-                    card.classList.add('hide');
-                }
-            });
-        };
-    });
+    // Stats counter animation
+    initStatsCounters();
 });
 
-// --- Service Card Flip ---
-document.querySelectorAll('.service-flip-card').forEach(card => {
+// Service card flip (hover on desktop, tap on mobile)
+document.querySelectorAll('.service-flip-card').forEach((card) => {
     const inner = card.querySelector('.service-card-inner');
-    
-    // Hover effects for desktop (mouse pointer)
-    card.addEventListener('mouseenter', () => {
-        inner.classList.add('flipped');
-    });
-    card.addEventListener('mouseleave', () => {
-        inner.classList.remove('flipped');
-    });
-    
-    // Click toggle fallback for touch devices (mobiles/tablets)
+    if (!inner) return;
+
+    card.addEventListener('mouseenter', () => inner.classList.add('flipped'));
+    card.addEventListener('mouseleave', () => inner.classList.remove('flipped'));
     card.addEventListener('click', (e) => {
         if (e.target.classList.contains('btn')) return;
-        
-        // Only toggle on tap/click if it is a touchscreen device
-        if (window.matchMedia("(pointer: coarse)").matches) {
+        if (window.matchMedia('(pointer: coarse)').matches) {
             inner.classList.toggle('flipped');
         }
     });
 });
 
-// --- Animated Counter for Quick Stats Bar ---
+// Animated counters in Quick Stats section
 function initStatsCounters() {
     const statsSection = document.querySelector('.quick-stats-section');
     if (!statsSection) return;
 
     let started = false;
     const statsObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
+        entries.forEach((entry) => {
             if (entry.isIntersecting && !started) {
                 started = true;
-                const counters = document.querySelectorAll('.stat-info .counter');
-                counters.forEach(counter => {
+                document.querySelectorAll('.stat-info .counter').forEach((counter) => {
                     const target = parseFloat(counter.getAttribute('data-target'));
                     const isDecimal = target % 1 !== 0;
-                    const duration = 1200;
                     const steps = 40;
-                    const stepTime = duration / steps;
+                    const stepTime = 30;
                     let current = 0;
                     const increment = target / steps;
 
@@ -707,9 +623,3 @@ function initStatsCounters() {
 
     statsObserver.observe(statsSection);
 }
-
-document.addEventListener('DOMContentLoaded', () => {
-    initStatsCounters();
-});
-
-
